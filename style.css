@@ -30,6 +30,8 @@ b { font-weight: 600; }
 .bar a[aria-current] { color: var(--ink); box-shadow: inset 0 -3px 0 var(--acc); }
 .bar .sp { flex: 1; }
 .bar .st { display: flex; align-items: center; padding: 0 20px; color: var(--ink-2); white-space: nowrap; border-left: 1px solid var(--hair); }
+.bar .st a.cta { display: inline; padding: 0; border: 0; color: var(--acc); text-decoration: underline; text-underline-offset: 3px; }
+.bar .st a.cta:hover { background: none; color: var(--acc-ink); }
 .dot { display: inline-block; width: 8px; height: 8px; background: var(--acc); margin-right: 9px; }
 
 main { max-width: 1120px; margin: 0 auto; padding: 0 20px 64px; }
