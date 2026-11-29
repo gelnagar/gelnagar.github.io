@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gordon Elnagar</title>
+<meta name="description" content="Gordon Elnagar — economics and data research.">
+<style>
+  :root {
+    --bg: #fbfaf7; --ink: #1d1d1b; --muted: #6b6a66; --rule: #e4e1da; --accent: #8a3b12;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #161615; --ink: #ebe9e4; --muted: #9c9a94; --rule: #2e2d2a; --accent: #e39a6b; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.6 var(--serif); }
+  main { max-width: 44rem; margin: 0 auto; padding: 4rem 1.5rem 5rem; }
+  header { display: flex; gap: 1.5rem; align-items: center; margin-bottom: 2.5rem; }
+  header img { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; flex: none; }
+  h1 { font-size: 2.2rem; line-height: 1.1; margin: 0 0 .35rem; font-weight: 600; letter-spacing: -.01em; }
+  .tag { margin: 0; color: var(--muted); font-family: var(--sans); font-size: .95rem; }
+  nav { font-family: var(--sans); font-size: .9rem; display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; margin-top: .6rem; }
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  h2 { font-family: var(--sans); font-size: .8rem; letter-spacing: .12em; text-transform: uppercase;
+       color: var(--muted); font-weight: 600; margin: 3rem 0 1rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+  ul.items { list-style: none; padding: 0; margin: 0; }
+  ul.items li { margin-bottom: 1.1rem; }
+  .t { font-weight: 600; }
+  .m { display: block; color: var(--muted); font-size: .9rem; font-family: var(--sans); }
+  footer { margin-top: 4rem; color: var(--muted); font-family: var(--sans); font-size: .8rem; }
+  @media (max-width: 520px) { header { flex-direction: column; align-items: flex-start; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="photo.jpg" alt="Photo of Gordon Elnagar" onerror="this.remove()">
+    <div>
+      <h1>Gordon Elnagar</h1>
+      <p class="tag">Economics · Data · Applied research</p>
+      <nav>
+        <a href="cv.pdf">CV</a>
+        <a href="mailto:EMAIL_HERE">Email</a>
+        <a href="LINKEDIN_URL_HERE">LinkedIn</a>
+      </nav>
+    </div>
+  </header>
+
+  <section>
+    <p>[Two or three sentences about you. For example: I study applied economics with a focus on … I'm interested in causal inference, public policy, and working with large administrative data sets.]</p>
+    <p>[One sentence on what you're looking for or doing now — e.g. pre-doc / RA roles, graduate school.]</p>
+  </section>
+
+  <h2>Research</h2>
+  <ul class="items">
+    <li><span class="t">[Senior thesis title]</span>
+        <span class="m">[Advisor / institution, year] · <a href="#">PDF</a></span></li>
+    <li><span class="t">[Research project title]</span>
+        <span class="m">[Role, with whom, year] — [one line on what it does]</span></li>
+  </ul>
+
+  <h2>Experience</h2>
+  <ul class="items">
+    <li><span class="t">[Position], [Organization]</span>
+        <span class="m">[Dates] — [one line]</span></li>
+  </ul>
+
+  <h2>Education</h2>
+  <ul class="items">
+    <li><span class="t">[Degree, major]</span>
+        <span class="m">[School, year]</span></li>
+  </ul>
+
+  <h2>Skills</h2>
+  <p>[Stata · Python · R · …]</p>
+
+  <footer>© <span id="y"></span> Gordon Elnagar</footer>
+</main>
+<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>
