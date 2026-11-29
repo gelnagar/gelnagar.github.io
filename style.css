@@ -1,12 +1,12 @@
+@font-face { font-family: "Inter"; src: url("fonts/InterVariable.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
 /* Technical line-art: cool paper, black ink, square corners, hard offset shadows, one cobalt accent.
    Instant navigation: no smooth scroll, no transitions. No external fonts. */
 :root {
   --paper: #eef0f3; --card: #ffffff; --ink: #0c0e11; --ink-2: #3d434b; --dim: #6b737d; --line: #b9bfc7; --hair: #d5d9de;
   --acc: #0b46ff; --acc-soft: #dfe6ff; --acc-ink: #0631b8;
   --sh: 3px 3px 0 var(--ink);
-  /* Alliance No.1 / No.2 and Univers render where installed or licensed; otherwise the system sans */
-  --sans: "Alliance No.1", "Alliance No.2", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
-  --display: "Univers", "Univers LT Std", "Univers Next", "Alliance No.2", "Alliance No.1", "Segoe UI", system-ui, sans-serif;
+  --sans: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --display: var(--sans);
   --mono: ui-monospace, "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
 }
 * { box-sizing: border-box; border-radius: 0 !important; }
@@ -41,6 +41,7 @@ main { max-width: 1120px; margin: 0 auto; padding: 0 20px 64px; }
 /* hero */
 .hero { display: grid; grid-template-columns: 1fr 1.25fr; gap: 36px; align-items: center; padding: 40px 0 18px; min-height: calc(100vh - 150px); }
 .hero h1, .sh h2, .bar .id { font-family: var(--display); }
+body { font-feature-settings: "cv11", "ss01"; }
 .portrait { margin: 0; }
 .portrait img { display: block; width: 100%; height: auto; }
 .cue { display: block; width: max-content; margin: 6px auto 8px; padding: 8px 14px; font: 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink); text-decoration: none; border: 1.5px solid var(--ink); background: var(--card); box-shadow: var(--sh); }
@@ -168,3 +169,10 @@ footer { border-top: 1.5px solid var(--ink); background: var(--card); padding: 1
   .bar .st { display: none; }
 }
 @media (max-width: 520px) { .bar .id { display: none; } }
+
+/* diagram hover explanations */
+.dgm .hit path, .dgm .hitp { fill: none; stroke: transparent; stroke-width: 14; pointer-events: stroke; marker-end: none; }
+.dgm [data-tip] { cursor: help; }
+.dgm a[data-tip] { cursor: pointer; }
+.dgm [data-tip]:hover > path:not(.hitp), .dgm .wire[data-tip]:hover > path { stroke: var(--acc); }
+.dtip { position: fixed; z-index: 50; max-width: 270px; padding: 7px 10px; background: var(--card); color: var(--ink); border: 1.5px solid var(--ink); box-shadow: var(--sh); font: 12.5px/1.4 var(--sans); pointer-events: none; display: none; }

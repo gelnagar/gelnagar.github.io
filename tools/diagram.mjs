@@ -10,6 +10,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 
 const W = 1000, OFF = 128, H = 830 + OFF, T = 14;   // OFF: room at the top for the overseeing economist
 const f = n => Math.round(n * 10) / 10;
+const tip = t => ` data-tip="${t}"`;   // hover explanation (one or two lines)
 const out = [], problems = [];
 const CH = 6.7;
 const CYL_RX = 17, CYL_RY = 5, CYL_H = 13;      // pedestal under each agent box                                   // approx. width of one 11.5px label character
@@ -33,13 +34,13 @@ function screen(x, y, kind) {
   if (kind === 'map') inner = `<polyline class="ln" points="${x + 6},${y + 30} ${x + 20},${y + 14} ${x + 34},${y + 24} ${x + 48},${y + 10} ${x + 62},${y + 16}"/><rect class="fill" x="${x + 17}" y="${y + 11}" width="6" height="6"/><rect class="fill" x="${x + 45}" y="${y + 7}" width="6" height="6"/>`;
   return `<g class="screen"><rect x="${x}" y="${y}" width="68" height="42"/>${inner}<path d="M${x + 34},${y + 42} V${y + 50} M${x + 24},${y + 50} H${x + 44}"/></g>`;
 }
-function bundle(x1, y1, x2, y2, n, s1, s2) {
+function bundle(x1, y1, x2, y2, n, s1, s2, t = '') {
   let s = '';
   for (let i = 0; i < n; i++) {
     const k = n === 1 ? 0 : i / (n - 1) - 0.5, a = x1 + k * s1, b = x2 + k * s2, my = (y1 + y2) / 2;
     s += `<path d="M${f(a)},${y1} C${f(a)},${my} ${f(b)},${my} ${f(b)},${y2}"/>`;
   }
-  return `<g class="wire">${s}</g>`;
+  return `<g class="wire"${t ? tip(t) : ''}>${s}<g class="hit">${s}</g></g>`;
 }
 const plates = (x, y) => `<g class="cube">${[8, 0, -8].map(d => `<path class="top" d="M${x - 12},${y + d} L${x},${y + d - 6} L${x + 12},${y + d} L${x},${y + d + 6}Z"/>`).join('')}</g>`;
 const docs = (x, y) => `<g class="cube">${[6, 3, 0].map(d => `<path class="top" d="M${x - 9 + d},${y - 12 - d} h14 l4,4 v18 h-18z"/>`).join('')}<path class="ln2" d="M${x - 5},${y - 4} h10 M${x - 5},${y} h10 M${x - 5},${y + 4} h7"/></g>`;
@@ -79,27 +80,28 @@ const TY = 150, TW = 135, TH = 55;
 const M = { cx: 500, cy: 400, w: 400, h: 150 };
 const BY = 700, BW = 165, BH = 60;
 const top = {
-  reports: { cx: 170, label: 'Reports', href: '#research', screens: [['doc', -70, -62], ['chartdoc', 2, -54]] },
-  tables:  { cx: 500, label: 'Tabular output', href: '#experience', screens: [['table', -70, -62], ['table', 2, -54]] },
-  viz:     { cx: 830, label: 'Visualizations', href: 'visualizations.html', screens: [['map', -70, -62], ['line', 2, -54]] },
+  reports: { cx: 170, t: 'Reports: written findings with sources. Click for research.', w: 'Agentic RAG answers, with citations, become written reports.', label: 'Reports', href: '#research', screens: [['doc', -70, -62], ['chartdoc', 2, -54]] },
+  tables:  { cx: 500, t: 'Tabular output: clean tables ready for analysis. Click for experience.', w: 'The Economist AI’s calls become tables.', label: 'Tabular output', href: '#experience', screens: [['table', -70, -62], ['table', 2, -54]] },
+  viz:     { cx: 830, t: 'Visualizations: interactive maps and charts. Click to open them.', w: 'The plotting agent’s charts and maps become visualizations.', label: 'Visualizations', href: 'visualizations.html', screens: [['map', -70, -62], ['line', 2, -54]] },
 };
 const bot = {
-  lake:      { cx: 290, label: 'Data lake', sub: 'Raw, high-frequency text', icon: docs, items: ['Filings', 'Transcripts', 'News'] },
-  warehouse: { cx: 710, label: 'Data warehouse', sub: 'Traditional datasets', icon: plates, items: ['Market data', 'Panels', 'Surveys'] },
+  lake:      { cx: 290, t: 'Data lake: raw, high-frequency text, stored as-is until an agent reads it.', w: 'Raw text flows up to the extraction agent.', tips: ['Filings: legal and regulatory text, mined for facts.', 'Transcripts: meetings and calls, parsed for who said what.', 'News: read at high frequency for events and signals.'], label: 'Data lake', sub: 'Raw, high-frequency text', icon: docs, items: ['Filings', 'Transcripts', 'News'] },
+  warehouse: { cx: 710, t: 'Data warehouse: clean, structured datasets, ready to query.', w: 'Structured tables flow up to the ontology agent.', tips: ['Market data: prices and volumes in time-stamped tables.', 'Panels: the same units tracked over time.', 'Surveys: structured responses, ready for econometrics.'], label: 'Data warehouse', sub: 'Traditional datasets', icon: plates, items: ['Market data', 'Panels', 'Surveys'] },
 };
 const N = {
-  extract:  { x: 320, y: 418, name: 'Extraction agent' },
-  ontology: { x: 660, y: 440, name: 'Ontology agent' },
-  pipe:     { x: 500, y: 470, name: 'Data pipeline', main: true },
-  rag:      { x: 378, y: 345, name: 'Agentic RAG', hi: true },
-  econ:     { x: 502, y: 304, name: 'Economist AI', hi: true },
-  plot:     { x: 624, y: 358, name: 'Plotting agent', hi: true },
+  extract:  { x: 320, y: 418, name: 'Extraction agent', t: 'Extraction agent: turns raw text into structured facts (names, dates, figures).' },
+  ontology: { x: 660, y: 440, name: 'Ontology agent', t: 'Ontology agent: maps every dataset onto one shared vocabulary so they join cleanly.' },
+  pipe:     { x: 500, y: 470, name: 'Data pipeline', main: true, t: 'Data pipeline: fuses text and tables into one clean feed for the agents above.' },
+  rag:      { x: 378, y: 345, name: 'Agentic RAG', hi: true, t: 'Agentic RAG: finds the exact sources a question needs and answers with citations.' },
+  econ:     { x: 502, y: 304, name: 'Economist AI', hi: true, t: 'Economist AI: makes the calls an economist would, then passes them up for review.' },
+  plot:     { x: 624, y: 358, name: 'Plotting agent', hi: true, t: 'Plotting agent: turns results into charts and maps.' },
 };
 for (const n of Object.values(N)) { n.w = f(tagW(n.name) + 22); n.h = 24; n.x0 = n.x - n.w / 2; n.x1 = n.x + n.w / 2; n.y0 = n.y - n.h / 2; n.y1 = n.y + n.h / 2;
   // a short cylinder stands under every box; bb is box + cylinder, used for lines and checks
   const cb = n.y1 + CYL_H + CYL_RY; n.bb = { x: n.x, y: (n.y0 + cb) / 2, w: n.w, h: cb - n.y0, x0: n.x0, x1: n.x1, y0: n.y0, y1: cb }; }
 const HU = { x: 740, y: 405 };
 const flows = [['extract', 'pipe'], ['ontology', 'pipe'], ['pipe', 'rag'], ['pipe', 'econ'], ['pipe', 'plot']];
+const flowTip = { 'extract-pipe': 'Extracted facts enter the pipeline.', 'ontology-pipe': 'Mapped, structured data enters the pipeline.', 'pipe-rag': 'Clean data the RAG agent searches.', 'pipe-econ': 'Clean data the Economist AI analyzes.', 'pipe-plot': 'Clean data the plotting agent charts.' };
 const ins = [['lake', 'extract'], ['warehouse', 'ontology']];
 const outs = [['rag', 'reports'], ['econ', 'tables'], ['plot', 'viz']];
 
@@ -130,33 +132,33 @@ out.push(`<svg class="dgm" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="d
 <g transform="translate(0,${OFF})">`);
 
 
-for (const s of Object.values(top)) { const tx = s.cx < 500 ? s.cx + 150 : s.cx > 500 ? s.cx - 150 : 500; out.push(bundle(s.cx, TY + TH + T, tx, f(mTop(tx)) + 4, 7, 90, 120)); }
-for (const s of Object.values(bot)) { const sx = s.cx < 500 ? 340 : 660; out.push(bundle(sx, f(mBot(sx)), s.cx, BY - BH + 6, 7, 120, 90)); }
-out.push(`<a href="#experience" class="layer" aria-label="Agentic layer: jump to experience">${slab(M)}</a>`);
-const line = s => `<path d="M${s.a[0]},${s.a[1]} L${s.a[2]},${s.a[3]}" marker-end="url(#arr)"/>`;
+for (const s of Object.values(top)) { const tx = s.cx < 500 ? s.cx + 150 : s.cx > 500 ? s.cx - 150 : 500; out.push(bundle(s.cx, TY + TH + T, tx, f(mTop(tx)) + 4, 7, 90, 120, s.w)); }
+for (const s of Object.values(bot)) { const sx = s.cx < 500 ? 340 : 660; out.push(bundle(sx, f(mBot(sx)), s.cx, BY - BH + 6, 7, 120, 90, s.w)); }
+out.push(`<a href="#experience" class="layer" aria-label="Agentic layer: jump to experience"${tip('Agentic layer: specialized agents, each doing one job, fed by one pipeline.')}>${slab(M)}</a>`);
+const line = s => { const d = `M${s.a[0]},${s.a[1]} L${s.a[2]},${s.a[3]}`; return `<g${tip(flowTip[s.ends.join('-')])}><path d="${d}" marker-end="url(#arr)"/><path class="hitp" d="${d}"/></g>`; };
 out.push('<g class="flow">' + segs.filter(s => s.cls === 'flow').map(line).join('') + '</g>');
 for (const n of Object.values(N)) {
   const cy = n.y1 + CYL_H;
-  out.push(`<g class="ped"><path d="M${n.x - CYL_RX},${n.y1 - 2} V${cy} A${CYL_RX} ${CYL_RY} 0 0 0 ${n.x + CYL_RX},${cy} V${n.y1 - 2}Z"/><path class="rim" d="M${n.x - CYL_RX},${n.y1 + 4} A${CYL_RX} ${CYL_RY} 0 0 0 ${n.x + CYL_RX},${n.y1 + 4}"/></g>`);
-  out.push(`<g class="node${n.hi ? ' hi' : ''}${n.main ? ' main' : ''}"><rect class="shd" x="${f(n.x0 + 3)}" y="${f(n.y0 + 3)}" width="${n.w}" height="${n.h}"/><rect x="${f(n.x0)}" y="${f(n.y0)}" width="${n.w}" height="${n.h}"/><rect class="ic" x="${f(n.x0 + 7)}" y="${f(n.y - 4)}" width="8" height="8"/><text x="${f(n.x0 + 22)}" y="${f(n.y + 4)}">${n.name}</text></g>`);
+  out.push(`<g class="ped"${tip(`${n.name} store: its working memory of inputs and cached results.`)}><path d="M${n.x - CYL_RX},${n.y1 - 2} V${cy} A${CYL_RX} ${CYL_RY} 0 0 0 ${n.x + CYL_RX},${cy} V${n.y1 - 2}Z"/><path class="rim" d="M${n.x - CYL_RX},${n.y1 + 4} A${CYL_RX} ${CYL_RY} 0 0 0 ${n.x + CYL_RX},${n.y1 + 4}"/></g>`);
+  out.push(`<g class="node${n.hi ? ' hi' : ''}${n.main ? ' main' : ''}"${tip(n.t)}><rect class="shd" x="${f(n.x0 + 3)}" y="${f(n.y0 + 3)}" width="${n.w}" height="${n.h}"/><rect x="${f(n.x0)}" y="${f(n.y0)}" width="${n.w}" height="${n.h}"/><rect class="ic" x="${f(n.x0 + 7)}" y="${f(n.y - 4)}" width="8" height="8"/><text x="${f(n.x0 + 22)}" y="${f(n.y + 4)}">${n.name}</text></g>`);
 }
-out.push(drawPerson(HU.x, HU.y));
+out.push(`<g${tip('Gordon, the AI engineer: builds every agent and keeps the system running.')}>${drawPerson(HU.x, HU.y)}</g>`);
 out.push(`<text class="cap" x="${M.cx}" y="${M.cy + M.h + T + 34}">Agentic layer</text>`);
 
 for (const s of Object.values(top)) {
-  out.push(`<a href="${s.href}" class="layer" aria-label="${s.label}">${slab({ cx: s.cx, cy: TY, w: TW, h: TH })}`);
+  out.push(`<a href="${s.href}" class="layer" aria-label="${s.label}"${tip(s.t)}>${slab({ cx: s.cx, cy: TY, w: TW, h: TH })}`);
   for (const [k, dx, dy] of s.screens) out.push(screen(s.cx + dx, TY + dy, k));
   out.push(`<text class="cap" x="${s.cx}" y="${TY - TH - 28}">${s.label}</text></a>`);
 }
 for (const s of Object.values(bot)) {
-  out.push(`<a href="#skills" class="layer" aria-label="${s.label}: ${s.sub}">${slab({ cx: s.cx, cy: BY, w: BW, h: BH })}`);
-  s.items.forEach((it, i) => { const x = s.cx - 72 + i * 72; out.push(s.icon(x, BY - 26)); out.push(tag(x, BY, it, 'sm')); });
+  out.push(`<a href="#skills" class="layer" aria-label="${s.label}: ${s.sub}"${tip(s.t)}>${slab({ cx: s.cx, cy: BY, w: BW, h: BH })}`);
+  s.items.forEach((it, i) => { const x = s.cx - 72 + i * 72; out.push(`<g${tip(s.tips[i])}>${s.icon(x, BY - 26)}${tag(x, BY, it, 'sm')}</g>`); });
   out.push(`<text class="cap" x="${s.cx}" y="${BY + BH + T + 30}">${s.label}</text><text class="sub" x="${s.cx}" y="${BY + BH + T + 50}">${s.sub}</text></a>`);
 }
 
 const card = (x, y, w, title, rows, leader) => {
   const h = 34 + rows.length * 17;
-  let s = `<g class="card"><path class="leader" d="${leader}"/><rect class="shd" x="${x + 3}" y="${y + 3}" width="${w}" height="${h}"/><rect x="${x}" y="${y}" width="${w}" height="${h}"/>`;
+  let s = `<g class="card"${tip(title === 'One system' ? 'In short: two kinds of data, fused into one pipeline, three kinds of output.' : 'What Gordon brings: he builds and runs it, with an economist’s toolkit.')}><path class="leader" d="${leader}"/><rect class="shd" x="${x + 3}" y="${y + 3}" width="${w}" height="${h}"/><rect x="${x}" y="${y}" width="${w}" height="${h}"/>`;
   s += `<rect class="hd" x="${x}" y="${y}" width="${w}" height="22"/><text class="ttl" x="${x + 10}" y="${y + 15}">${title}</text>`;
   rows.forEach(([k, v, hi], i) => { const yy = y + 40 + i * 17; s += `<text class="k" x="${x + 10}" y="${yy}">${k}</text><text class="v${hi ? ' hi' : ''}" x="${x + w - 10}" y="${yy}">${v}</text>`; });
   return s + '</g>';
@@ -173,11 +175,11 @@ out.push('</g>');
     const tx = s.cx + k * 10, dx = tx - ex, sw = dx === 0 ? 34 : Math.sign(dx) * 30;
     w += `<path d="M${ex + k * 6},${ey + 8} C${f(ex + k * 6 - sw)},${ey + 40} ${f(tx + dx * 0.25 + sw)},${ty - 34} ${tx},${ty}"/>`;
   }
-  out.push(`<g class="wire swirl">${w}</g>`);
-  out.push(drawPerson(ex, ey));
+  out.push(`<g class="wire swirl"${tip('Human review: the economist checks every output before it goes out.')}>${w}<g class="hit">${w}</g></g>`);
+  out.push(`<g${tip('Human economist: oversees the analysis and signs off on conclusions.')}>${drawPerson(ex, ey)}</g>`);
   // light bulb: the idea / the analysis
   const bx = ex + 34, by = ey - 66;
-  out.push(`<g class="bulb"><path class="glass" d="M${bx - 9},${by} A9 9 0 1 1 ${bx + 9},${by} C${bx + 9},${by + 6} ${bx + 4},${by + 8} ${bx + 4},${by + 13} H${bx - 4} C${bx - 4},${by + 8} ${bx - 9},${by + 6} ${bx - 9},${by}Z"/><rect class="base" x="${bx - 4.5}" y="${by + 14}" width="9" height="6"/><path class="rays" d="M${bx},${by - 15} V${by - 21} M${bx + 13},${by - 9} L${bx + 18},${by - 13} M${bx - 13},${by - 9} L${bx - 18},${by - 13} M${bx + 16},${by + 2} H${bx + 22} M${bx - 16},${by + 2} H${bx - 22}"/></g>`);
+  out.push(`<g class="bulb"${tip('The judgment call: the insight only a human expert adds.')}><path class="glass" d="M${bx - 9},${by} A9 9 0 1 1 ${bx + 9},${by} C${bx + 9},${by + 6} ${bx + 4},${by + 8} ${bx + 4},${by + 13} H${bx - 4} C${bx - 4},${by + 8} ${bx - 9},${by + 6} ${bx - 9},${by}Z"/><rect class="base" x="${bx - 4.5}" y="${by + 14}" width="9" height="6"/><path class="rays" d="M${bx},${by - 15} V${by - 21} M${bx + 13},${by - 9} L${bx + 18},${by - 13} M${bx - 13},${by - 9} L${bx - 18},${by - 13} M${bx + 16},${by + 2} H${bx + 22} M${bx - 16},${by + 2} H${bx - 22}"/></g>`);
   out.push(`<text class="cap" x="${ex - 40}" y="${ey - 30}" text-anchor="end" style="text-anchor:end">Economist</text><text class="sub" x="${ex - 40}" y="${ey - 12}" style="text-anchor:end">Human oversight of the analysis</text>`);
 }
 out.push('</svg>');
