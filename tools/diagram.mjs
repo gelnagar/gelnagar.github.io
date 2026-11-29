@@ -109,8 +109,8 @@ const mBot = x => x <= M.cx ? M.cy + (x - (M.cx - M.w)) * M.h / M.w + T : M.cy +
 // ---------- compute every line, then check ----------
 const segs = [];
 for (const [a, b] of flows) { const A = N[a], B = N[b]; segs.push({ cls: 'flow', a: [...anchor(A, B.x, B.y), ...anchor(B, A.x, A.y)], ends: [a, b] }); }
-for (const [s, n] of ins) { const B = N[n], sx = bot[s].cx + (s === 'lake' ? 30 : -30), sy = BY - BH + 10; segs.push({ cls: 'feed', a: [sx, sy, ...anchor(B, sx, sy)], ends: [n, s] }); }
-for (const [n, t] of outs) { const A = N[n], tx = top[t].cx, ty = TY + TH + T; segs.push({ cls: 'feed', a: [...anchor(A, tx, ty), tx, ty], ends: [n, t] }); }
+// (no cross-layer feed arrows: the gray washes carry that link)
+// (no cross-layer feed arrows: the gray washes carry that link)
 
 for (const n of Object.values(N)) for (const [cx, cy] of [[n.x0, n.y0], [n.x1, n.y0], [n.x0, n.y1], [n.x1, n.y1], [n.x - CYL_RX, n.bb.y1], [n.x + CYL_RX, n.bb.y1]]) if (!inDiamond(M, cx, cy)) problems.push(`box "${n.name}" leaves the platform at ${f(cx)},${f(cy)}`);
 const keys = Object.keys(N);
@@ -129,9 +129,10 @@ out.push(`<svg class="dgm" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="d
 <marker id="arr" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8z"/></marker></defs>`);
 
 
+for (const s of Object.values(top)) { const tx = s.cx < 500 ? s.cx + 150 : s.cx > 500 ? s.cx - 150 : 500; out.push(bundle(s.cx, TY + TH + T, tx, f(mTop(tx)) + 4, 7, 90, 120)); }
+for (const s of Object.values(bot)) { const sx = s.cx < 500 ? 340 : 660; out.push(bundle(sx, f(mBot(sx)), s.cx, BY - BH + 6, 7, 120, 90)); }
 out.push(`<a href="#experience" class="layer" aria-label="Agentic layer: jump to experience">${slab(M)}</a>`);
 const line = s => `<path d="M${s.a[0]},${s.a[1]} L${s.a[2]},${s.a[3]}" marker-end="url(#arr)"/>`;
-out.push('<g class="feeds">' + segs.filter(s => s.cls === 'feed').map(line).join('') + '</g>');
 out.push('<g class="flow">' + segs.filter(s => s.cls === 'flow').map(line).join('') + '</g>');
 for (const n of Object.values(N)) {
   const cy = n.y1 + CYL_H;
