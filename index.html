@@ -15,12 +15,13 @@
 <body>
 <div class="bar">
   <span class="id">G. Elnagar</span>
-  <a href="#top" aria-current="page">Overview</a>
+  <a href="#top" aria-current="true">Overview</a>
   <a href="#about">About</a>
-  <a href="projects.html">Projects</a>
-  <a href="#skills">Skills</a>
+  <a href="#projects">Projects</a>
+  <a href="#education">Education</a>
   <span class="sp"></span>
   <span class="st"><span class="dot"></span>Seeking my next AI role. Hiring?&nbsp;<a class="cta" href="mailto:gsea2020@mymail.pomona.edu">Get in touch</a></span>
+  <a class="resbox" href="resume.html">Resume</a>
 </div>
 
 <main id="top">
@@ -28,7 +29,7 @@
     <div>
       <h1>Gordon Elnagar</h1>
       <p class="lede">Senior Research Assistant in <a class="inl" href="https://www.federalreserve.gov/econres/rbobsqra-staff.htm" rel="noopener">Quantitative Risk Analysis&nbsp;↗</a> at the Federal Reserve, building AI tools on large financial and legal datasets. Interested in AI engineering and forward-deployed engineering work.</p>
-      <p class="links"><a class="btn" href="docs/Gordon-Elnagar-Resume.pdf" title="Download Gordon's resume (PDF)">Gordon's resume ↓</a><a class="btn" href="mailto:gsea2020@mymail.pomona.edu">Email</a><a class="btn" href="https://www.linkedin.com/in/gordon-elnagar-51531219a/" rel="me noopener">LinkedIn ↗</a></p>
+      <p class="links"><a class="btn" href="resume.html">Gordon's resume</a><a class="btn" href="mailto:gsea2020@mymail.pomona.edu">Email</a><a class="btn" href="https://www.linkedin.com/in/gordon-elnagar-51531219a/" rel="me noopener">LinkedIn ↗</a></p>
     </div>
     <figure class="box portrait"><img src="img/gordon-fed.jpg" width="1200" height="870" alt="Gordon Elnagar standing in front of the Federal Reserve Board seal"></figure>
   </section>
@@ -37,6 +38,8 @@
   <section class="sec how" id="how">
     <div class="sh"><h2>How I work</h2><span class="n">01</span></div>
       <p class="lede">I fuse messy, high-frequency text and traditional datasets into one agentic system. As the AI engineer, I build it and keep it working: I sit with the people who use it, build to their workflow, and keep adapting it as their needs change.</p>
+<p class="swipe">Swipe the map sideways · tap a piece to learn what it does</p>
+<div class="dgm-wrap">
 <!-- diagram:start -->
 <svg class="dgm" viewBox="0 0 1000 958" role="img" aria-label="A data lake of raw, high-frequency text feeds an extraction agent, and a data warehouse of traditional datasets feeds an ontology agent. Both feed one data pipeline, which feeds an agentic RAG, a simulated client agent that makes the calls the client would and feeds them up, and a plotting agent. These produce reports, tables and visualizations. Gordon, the AI engineer, builds and runs the whole system, and the client oversees the analysis from the top. Each layer is a link.">
 <defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5"/></pattern>
@@ -128,6 +131,7 @@
 <text class="cap" x="460" y="66" text-anchor="end" style="text-anchor:end">Client</text><text class="sub" x="460" y="84" style="text-anchor:end">Human oversight of the analysis</text>
 </svg>
 <!-- diagram:end -->
+</div>
   </section>
   <a class="cue" href="#about">↓ Scroll down for more about me</a>
 
@@ -135,7 +139,7 @@
     <div class="sh"><h2>About me</h2><span class="n">02</span></div>
     <div class="box"><div class="bx">
       <p>I'm Californian at heart and happiest outdoors. Joshua Tree is my favorite nature spot in America: boulder fields lit gold in the late afternoon, long desert sunsets, and a quiet you can't find in a city. When I'm not building, that's where my head is, or I'm hanging out with this one.</p>
-      <p>At work I'm a Senior Research Assistant in <a class="inl" href="https://www.federalreserve.gov/econres/rbobsqra-staff.htm" rel="noopener">Quantitative Risk Analysis&nbsp;↗</a> at the Federal Reserve, supporting six economists on commodity and futures policy and building AI tools for teams across the organization. I also love making data visual. See my maps and side projects under <a href="projects.html">Projects</a>.</p>
+      <p>At work I'm a Senior Research Assistant in <a class="inl" href="https://www.federalreserve.gov/econres/rbobsqra-staff.htm" rel="noopener">Quantitative Risk Analysis&nbsp;↗</a> at the Federal Reserve, supporting six economists on commodity and futures policy and building AI tools for teams across the organization. I also love making data visual. See my maps and side projects under <a href="#projects">Projects</a>.</p>
     </div></div>
     <div class="gallery">
       <figure class="box"><img src="img/jt-boulders.jpg" alt="Sunlit granite boulders above a wide desert valley under a blue sky, Joshua Tree" loading="lazy"><figcaption>Joshua Tree · boulder fields</figcaption></figure>
@@ -143,58 +147,53 @@
       <figure class="box"><img src="img/dog.gif" alt="A Belgian Malinois lying on a tiled floor, panting and looking around" loading="lazy"><figcaption>Off the clock</figcaption></figure>
     </div>
   </section>
+  <a class="cue" href="#projects">↓ Scroll down for projects</a>
 
-  <section class="sec" id="experience">
-    <div class="sh"><h2>Experience</h2><span class="n">03</span></div>
-    <div class="box"><div class="bx">
-      <div class="row"><div><div class="t">Federal Reserve, Quantitative Risk Analysis</div>
-        <div class="m">Senior Research Assistant, Feb 2026–present · Junior Research Assistant, Sept 2024–Feb 2026</div></div>
-        <span class="tg on">Active</span></div>
-      <ul class="log">
-        <li><b>RAG system</b> for technical transaction documents, deployed to an entire division wing. It uses multi-stage retrieval, with Titan embeddings and pgvector, then Claude Haiku to rank chunks and Claude Sonnet to answer.</li>
-        <li><b>Voice-to-text tool</b> for accessibility, built on Whisper (90.7% word accuracy) and moved from prototype onto a locked-down federal machine.</li>
-        <li><b>Data-extraction ontology</b> that lets staff pick the data and source they need and pull it raw or cleaned.</li>
-        <li><b>Agentic plotting tool</b> that produces charts in Federal Reserve house style.</li>
-        <li><b>Hundreds of internal sites and monitoring dashboards</b>, built on existing Apache/PHP infrastructure.</li>
-      </ul>
+  <section class="sec np" id="projects">
+    <header class="mast">
+      <div class="mast-top"><span>Personal projects</span><span>Visualizations</span><span>Models</span></div>
+      <h2 class="mt">Projects</h2>
+      <div class="mast-bot"><span>Gordon Elnagar</span><span>Maps, models and the things I build after hours</span><span>3 stories</span></div>
+    </header>
+  <div class="np-grid">
+    <article class="lead">
+      <p class="kicker">Lead story · Interactive map</p>
+      <h2><a href="/libya-project/">Tripoli, mapped across a century</a></h2>
+      <p class="deck">An open-source historical map of Tripoli, from 1911 to the present. Prisons, airstrikes, battles and other events are pinned and color-coded on one map.</p>
+      <a class="np-img box" href="/libya-project/"><img src="img/libya.png" alt="Map of Tripoli with color-coded pins for prisons, airstrikes, battles and other events" loading="lazy"></a>
+      <p class="byline">Tripoli: Open Source · Pre-release · <a href="/libya-project/">Open the map ↗</a></p>
+    </article>
+
+    <aside class="side">
+      <article class="second">
+        <p class="kicker">Analysis · Model</p>
+        <h3><a href="/nmac/nmac-map.html">How fast does a new method of attack wear off?</a></h3>
+        <a class="np-img box" href="/nmac/nmac-map.html"><img src="img/nmac.png" alt="Map of the Ypres front in 1915 with the ground lost to the first gas attack shaded, beside a bar chart of ground lost per attack" loading="lazy"></a>
+        <p>War counterfactuals from the Western Front, 1915–16. It turns the British Official History into sourced case records and fits a small trench-combat model.</p>
+        <p class="byline">Pilot · <a href="/nmac/nmac-map.html">Open the maps ↗</a></p>
+      </article>
+
+      <article class="brief">
+        <p class="kicker">In brief · In progress</p>
+        <h4>GTL Load Desk</h4>
+        <p>An AI pipeline for a family resale business: a database, bidding formulas from auction theory, an MCP server for Claude and a phone app. AI proposes; people decide.</p>
+        <p class="byline">Dec 2026</p>
+      </article>
+    </aside>
+  </div>
+  </section>
+  <a class="cue" href="#education">↓ Scroll down for education</a>
+
+  <section class="sec" id="education">
+    <div class="sh"><h2>Education</h2><span class="n">04</span></div>
+    <div class="box edu"><div class="bx">
+      <div class="t">Pomona College</div>
+      <div class="m">Claremont, California · Fall 2020 – Spring 2024</div>
+      <p style="margin-top:10px">B.A., Mathematics and Economics (double major)</p>
+      <p>Relevant coursework: Computational Statistics, Real Analysis (3 semesters), Game Theory</p>
     </div></div>
   </section>
-
-
-  <section class="sec" id="research">
-    <div class="sh"><h2>Research</h2><span class="n">04</span></div>
-    <div class="two">
-      <a class="box card" href="docs/Elnagar-Math-Thesis.pdf"><div class="bx">
-        <div class="row"><span class="t">A Game Theoretic &amp; Empirical Approach to Drone Warfare</span><span class="tg on">Math thesis</span></div>
-        <div class="m">Senior thesis in Mathematics · Pomona College, 2024 · Advisor: Adolfo Rumbos</div>
-        <p style="margin:8px 0 0">Models drone warfare as a game of incomplete information between a government and a terror group, with high-value and low-value targets. Calibrated on 501 recorded drone strikes in Afghanistan (2001–2020), it finds the equilibrium response is to strike.</p>
-        <p class="go" style="margin:10px 0 0">Read PDF ↓</p></div></a>
-      <a class="box card" href="docs/Elnagar-Econ-Thesis.pdf"><div class="bx">
-        <div class="row"><span class="t">Does Drug Decriminalization Cause Greater Opioid Overdose?</span><span class="tg on">Econ thesis</span></div>
-        <div class="m">Senior paper in Economics · Pomona College, 2024 · Advisors: Antonella Tutino and Eleanor Brown</div>
-        <p style="margin:8px 0 0">Estimates the effect of Oregon's Measure 110 drug decriminalization with a difference-in-differences design on CDC county-level data (2018–2023). It finds an 88% relative rise in opioid overdose deaths compared with the rest of the U.S.</p>
-        <p class="go" style="margin:10px 0 0">Read PDF ↓</p></div></a>
-      <div class="box"><div class="bx"><div class="row"><span class="t">Commodity markets paper</span><span class="tg">In progress</span></div><div class="m">Co-author · Federal Reserve</div></div></div>
-      <div class="box"><div class="bx"><div class="row"><span class="t">Information theory paper</span><span class="tg">In progress</span></div><div class="m">Co-author · Federal Reserve</div></div></div>
-    </div>
-  </section>
-
-  <section class="sec" id="skills">
-    <div class="sh"><h2>Skills &amp; education</h2><span class="n">05</span></div>
-    <div class="two">
-      <div class="box"><div class="bx">
-        <div class="k">Methods</div>
-        <div class="chips"><span class="chip a">RAG</span><span class="chip a">Agentic tooling</span><span class="chip">Ontologies</span><span class="chip">Machine learning</span><span class="chip">Econometrics</span><span class="chip">Statistics</span><span class="chip">Game theory</span></div>
-        <div class="k">Languages &amp; tools</div>
-        <div class="chips"><span class="chip a">Python</span><span class="chip">R</span><span class="chip">PHP</span><span class="chip">LaTeX</span><span class="chip">PyTorch</span><span class="chip">PostgreSQL / pgvector</span><span class="chip">Git</span><span class="chip">Apache</span><span class="chip">FinBERT</span></div>
-      </div></div>
-      <div class="box"><div class="bx">
-        <div class="k">Education</div>
-        <div class="t">Pomona College</div>
-        <div class="m">B.A., Mathematics and Economics (double major) · 2024</div>
-      </div></div>
-    </div>
-  </section>
+  <a class="cue" href="resume.html">Read my resume →</a>
 </main>
 
 <footer><span>© <span id="y"></span> Gordon Elnagar</span><span>gordonelnagar.dev</span></footer>
@@ -216,7 +215,33 @@
   };
   d.addEventListener('pointermove', show);
   d.addEventListener('pointerdown', show);
-  d.addEventListener('pointerleave', () => t.style.display = 'none');
+  const hide = () => t.style.display = 'none';
+  d.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hide(); });
+  document.addEventListener('pointerdown', e => { if (!d.contains(e.target)) hide(); });
+  addEventListener('scroll', hide, { passive: true });
+  const w = d.parentElement; w.addEventListener('scroll', hide, { passive: true });
+  w.scrollLeft = (w.scrollWidth - w.clientWidth) / 2;
+})();
+(() => {
+  const tabs = [...document.querySelectorAll('.bar a[href^="#"]')];
+  const secs = tabs.map(a => document.querySelector(a.getAttribute('href')));
+  let queued = false;
+  const mark = () => {
+    queued = false;
+    let on = 0;
+    secs.forEach((el, i) => { if (el && el.getBoundingClientRect().top <= innerHeight * 0.4) on = i; });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) on = tabs.length - 1;
+    tabs.forEach((a, i) => {
+      if (i !== on) return a.removeAttribute('aria-current');
+      if (a.hasAttribute('aria-current')) return;
+      a.setAttribute('aria-current', 'true');
+      const bar = a.parentElement;
+      if (bar.scrollWidth > bar.clientWidth) bar.scrollLeft = a.offsetLeft - 12;
+    });
+  };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
+  addEventListener('resize', mark);
+  mark();
 })();
 </script>
 </body>

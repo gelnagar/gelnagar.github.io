@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume · Gordon Elnagar</title>
+<meta name="description" content="Resume of Gordon Elnagar: AI tools, econometrics and research at the Federal Reserve.">
+<meta name="theme-color" content="#eef0f3">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bar">
+  <span class="id">G. Elnagar</span>
+  <a href="./">Overview</a>
+  <a href="./#about">About</a>
+  <a href="./#projects">Projects</a>
+  <a href="./#education">Education</a>
+  <span class="sp"></span>
+  <span class="st"><span class="dot"></span>Seeking my next AI role. Hiring?&nbsp;<a class="cta" href="mailto:gsea2020@mymail.pomona.edu">Get in touch</a></span>
+  <a class="resbox" href="resume.html" aria-current="page">Resume</a>
+</div>
+
+<main class="cv">
+  <div class="cv-actions">
+    <a class="btn" href="docs/Gordon-Elnagar-Resume.pdf" download="Gordon-Elnagar-Resume.pdf">Download PDF ↓</a>
+  </div>
+  <article class="box sheet">
+    <header>
+      <h1>Gordon S. Elnagar</h1>
+      <p class="contact"><a href="mailto:gsea2020@mymail.pomona.edu">gsea2020@mymail.pomona.edu</a> · <a href="https://www.linkedin.com/in/gordon-elnagar-51531219a/" rel="me noopener">LinkedIn ↗</a> · <a href="./">gordonelnagar.dev</a></p>
+    </header>
+
+    <h2>Summary</h2>
+    <p>Research assistant supporting six economists in the <a href="https://www.federalreserve.gov/econres/rbobsqra-staff.htm" rel="noopener">Quantitative Risk Analysis</a> section at the Federal Reserve, conducting commodity and futures policy and research with a focus on econometric methods and AI deployment. Built and deployed AI-enabled tools for the business needs of my section and others across the organization, serving staff from research assistants to assistant division directors.</p>
+
+    <h2>Education</h2>
+    <div class="role"><h3>Pomona College</h3><span>Fall 2020 – Spring 2024</span></div>
+    <div class="role sub"><p>B.A., Mathematics and Economics (Double Major)</p><span>Claremont, California</span></div>
+    <p>Relevant coursework: Computational Statistics, Real Analysis (3 semesters), Game Theory</p>
+
+    <h2>Experience</h2>
+    <div class="role"><h3>Federal Reserve, Quantitative Risk Analysis</h3><span>September 2024 – Present</span></div>
+    <p class="sub">Senior Research Assistant (Feb 2026 – Present); Junior Research Assistant (Sep 2024 – Feb 2026)</p>
+    <ul>
+      <li><b>RAG system for technical transaction documents:</b> Partnered with an assistant director at the Federal Reserve to deploy a retrieval-augmented generation (RAG) system to an entire division wing. Leadership hopes to deploy a dozen more in the coming months.
+        <ul>
+          <li><b>Architecture:</b> Multi-stage retrieval: Amazon Titan embeddings, pgvector similarity search in PostgreSQL, Claude Haiku to select the best chunks, and Claude Sonnet to interpret them and answer.</li>
+          <li>Tailored to the section’s terminology, made it self-improving based on user feedback, and expanded capabilities as models improved.</li>
+        </ul></li>
+      <li><b>Ontology for data extraction:</b> Designed and deployed an AI-powered ontology that lets users specify the data they need, select from major data repositories, and extract it in raw or cleaned form, reducing time spent on data exploration for research and policy.</li>
+      <li><b>Agentic plotting tool:</b> Built an agentic tool that generates charts in Federal Reserve style and syncs with the relevant environments, replacing manual coding and setup and saving significant time.</li>
+      <li><b>Monitoring dashboards and on-demand sites:</b> Working within existing infrastructure, built hundreds of Apache/PHP sites from scratch, including monitoring dashboards and standalone sites built as colleagues needed them.</li>
+      <li><b>Internal presentations:</b> Presented the ontology and plotting tool to a small group, resulting in about six users; presenting to an audience of over 50 in late November to expand adoption.</li>
+      <li><b>Training:</b> Trained three research assistants in context engineering, Claude, and usage optimization.</li>
+      <li><b>Commodity markets paper (co-author):</b> Cleaned data, ran analysis, and produced results tables, coding each step; coordinated co-authors to keep communication and progress on track.</li>
+      <li><b>Information theory paper (co-author):</b> Contributing to exploratory data work and literature review.</li>
+    </ul>
+
+    <h2>Personal projects</h2>
+    <div class="role"><h3>Tripoli: Open Source</h3><span><a href="/libya-project/">Open the map ↗</a></span></div>
+    <p class="sub">Interactive historical map of Tripoli, 1911–present</p>
+    <ul>
+      <li>Built an open-source intelligence (OSINT) tool, inspired by Palantir Foundry, deep-diving into the various aspects of the troubling life in Libya before, during, and after Qaddafi.</li>
+      <li>Built a community-notes-style feature where people who survived the regime contribute what they remember, including photos and personal experiences, each with a source and a verified or unverified label.</li>
+      <li>Includes a memorial to those killed or disappeared.</li>
+      <li>In password-protected pre-release, with six current users and 12 on the waitlist for access.</li>
+    </ul>
+    <div class="role"><h3>GTL Load Desk</h3><span>Deployment: December 2026</span></div>
+    <p class="sub">AI pipeline for a resale business: procurement, supply chain, and sales</p>
+    <ul>
+      <li>Consulted closely with two clients (my parents) to map how their business buys, prices, and sells, then designed a system around that workflow: database, pricing and bidding formulas, an MCP server for Claude, and a phone app.</li>
+      <li>Built so AI proposes and people decide, with pricing and bidding informed by auction theory. In-person deployment is set for early December, with both clients on board.</li>
+    </ul>
+
+    <h2>Skills</h2>
+    <p><b>Languages:</b> Python, R, PHP, LaTeX.</p>
+    <p><b>Tools:</b> PyTorch, Git, Apache, FinBERT.</p>
+    <p><b>Areas:</b> econometrics, retrieval-augmented generation, agentic tooling, machine learning, statistics, game theory, proof writing, mathematics.</p>
+  </article>
+</main>
+
+<footer><span>© <span id="y"></span> Gordon Elnagar</span><span>gordonelnagar.dev</span></footer>
+<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>

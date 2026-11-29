@@ -210,3 +210,58 @@ footer { border-top: 1.5px solid var(--ink); background: var(--card); padding: 1
 }
 
 a.inl { color: var(--acc); text-decoration: underline; text-underline-offset: 3px; }
+
+/* resume box, top corner */
+.bar a.resbox { align-self: center; margin: 0 12px; padding: 0 14px; height: 30px; background: var(--acc); color: #fff; border: 1.5px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); font-weight: 700; }
+.bar a.resbox:hover { background: var(--acc-ink); color: #fff; }
+.bar a.resbox[aria-current] { color: #fff; box-shadow: 2px 2px 0 var(--ink); background: var(--acc-ink); }
+@media (max-width: 900px) {
+  .bar { overflow-x: auto; }
+  .bar a { padding: 0 11px; letter-spacing: .06em; }
+  .bar a.resbox { position: sticky; right: 8px; margin: 0 8px 0 auto; flex: 0 0 auto; }
+}
+
+/* web resume */
+.cv { max-width: 860px; padding-top: 24px; }
+.cv-actions { display: flex; justify-content: flex-end; margin-bottom: 14px; }
+.sheet { padding: 36px 44px; }
+.sheet header { border-bottom: 4px double var(--ink); padding-bottom: 14px; }
+.sheet h1 { margin: 0 0 6px; font-size: 36px; line-height: 1.05; letter-spacing: -.02em; }
+.sheet h2 { margin: 26px 0 10px; padding-bottom: 6px; border-bottom: 1.5px solid var(--ink); font: 700 13px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; }
+.sheet h3 { margin: 0; font-size: 16.5px; }
+.sheet p { margin: 0 0 8px; }
+.sheet a { color: var(--acc); }
+.sheet .role { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-top: 12px; }
+.sheet .role > span { font: 11px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--dim); }
+.sheet .role.sub { margin-top: 2px; }
+.sheet .role.sub p { margin: 0; }
+.sheet p.sub { color: var(--ink-2); font-style: italic; }
+.sheet ul { margin: 6px 0 10px; padding-left: 18px; }
+.sheet li { margin-bottom: 6px; list-style-type: square; }
+@media (max-width: 600px) { .sheet { padding: 22px 18px; } }
+@media print { .bar, .cv-actions, footer { display: none; } .sheet { border: 0; box-shadow: none; padding: 0; } body { background: #fff; } }
+
+/* one scrolling page */
+.mast h2.mt { margin: 0; padding: 10px 0 12px; font: 800 clamp(44px, 9vw, 104px)/.95 var(--sans); letter-spacing: -.035em; }
+#how, #about, #projects, #education { scroll-margin-top: 0; }
+.bar a[aria-current="true"] { color: var(--ink); box-shadow: inset 0 -3px 0 var(--acc); }
+.swipe { display: none; }
+
+/* phones */
+@media (max-width: 700px) {
+  main { padding: 0 14px 48px; }
+  .hero { min-height: 0; padding: 22px 0 10px; gap: 20px; }
+  .hero h1 { font-size: 34px; }
+  .portrait { order: -1; }
+  .dgm-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 -14px; }
+  .dgm-wrap .dgm { width: 780px; max-width: none; }
+  .swipe { display: block; margin: 0 0 8px; font: 11px/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--dim); }
+  .mast-top, .mast-bot { justify-content: center; text-align: center; }
+  .mast-top span:nth-child(2), .mast-bot span:nth-child(2) { display: none; }
+  .np h2:not(.mt) { font-size: 30px; }
+  footer { flex-direction: column; }
+}
+@media (max-width: 520px) {
+  .bar a { font-size: 11px; padding: 0 9px; letter-spacing: .03em; }
+  .bar a.resbox { padding: 0 10px; }
+}
