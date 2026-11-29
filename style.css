@@ -208,3 +208,5 @@ footer { border-top: 1.5px solid var(--ink); background: var(--card); padding: 1
   .np-grid > .side { padding-left: 0; }
   .mast-top span:nth-child(2), .mast-bot span:nth-child(2) { display: none; }
 }
+
+a.inl { color: var(--acc); text-decoration: underline; text-underline-offset: 3px; }
