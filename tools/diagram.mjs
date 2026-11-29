@@ -128,8 +128,6 @@ out.push(`<svg class="dgm" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="d
 <defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5"/></pattern>
 <marker id="arr" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8z"/></marker></defs>`);
 
-for (const s of Object.values(top)) { const tx = s.cx < 500 ? s.cx + 150 : s.cx > 500 ? s.cx - 150 : 500; out.push(bundle(s.cx, TY + TH + T, tx, f(mTop(tx)) + 4, 5, 80, 110)); }
-for (const s of Object.values(bot)) { const sx = s.cx < 500 ? 340 : 660; out.push(bundle(sx, f(mBot(sx)), s.cx, BY - BH + 6, 5, 110, 80)); }
 
 out.push(`<a href="#experience" class="layer" aria-label="Agentic layer: jump to experience">${slab(M)}</a>`);
 const line = s => `<path d="M${s.a[0]},${s.a[1]} L${s.a[2]},${s.a[3]}" marker-end="url(#arr)"/>`;

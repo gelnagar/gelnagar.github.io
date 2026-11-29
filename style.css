@@ -8,10 +8,15 @@
   --mono: ui-monospace, "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
 }
 * { box-sizing: border-box; border-radius: 0 !important; }
-html { background: var(--paper); scroll-behavior: auto; scroll-padding-top: 60px; }
+html { background: #f3f5f8; scroll-behavior: auto; scroll-padding-top: 60px; }
 body { margin: 0; color: var(--ink); font: 15.5px/1.6 var(--sans);
-  background-image: linear-gradient(var(--hair) 1px, transparent 1px), linear-gradient(90deg, var(--hair) 1px, transparent 1px);
-  background-size: 48px 48px; background-attachment: fixed; }
+  /* soft light: two faint washes, like morning light on paper; nothing patterned behind the text */
+  background:
+    radial-gradient(1100px 700px at 8% -10%, rgba(11,70,255,.07), transparent 60%),
+    radial-gradient(900px 700px at 105% 35%, rgba(120,140,170,.10), transparent 62%),
+    radial-gradient(1200px 800px at 40% 120%, rgba(150,170,255,.06), transparent 60%),
+    #f3f5f8;
+  background-attachment: fixed; }
 a { color: var(--acc-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a:hover { color: var(--acc); }
 b { font-weight: 600; }
