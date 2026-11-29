@@ -276,3 +276,7 @@ a.inl { color: var(--acc); text-decoration: underline; text-underline-offset: 3p
 .edu-grid .credit { display: block; margin-top: 4px; font-size: 10px; text-transform: none; letter-spacing: .02em; }
 .edu-grid .credit a { color: inherit; }
 .edu-grid { margin-bottom: 26px; }
+
+/* education sits inside About me */
+.subh { margin: 22px 0 12px; font: 700 12px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; border-bottom: 1.5px solid var(--ink); padding-bottom: 8px; }
+.edu-grid { margin-bottom: 10px; }
