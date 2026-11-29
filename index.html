@@ -4,71 +4,177 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gordon Elnagar</title>
-<meta name="description" content="Gordon Elnagar — AI engineering, financial and legal data, policy research.">
+<meta name="description" content="Gordon Elnagar — AI engineering, financial and legal data, data visualization.">
+<meta name="theme-color" content="#f6f5f1">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
-  <nav class="top"><a href="./" aria-current="page">About</a><a href="visualizations.html">Visualizations</a></nav>
-  <header>
-    <img src="photo.jpg" alt="Photo of Gordon Elnagar" onerror="this.remove()">
+<div class="bar">
+  <span class="id">G. Elnagar</span>
+  <a href="#top" aria-current="page">Overview</a>
+  <a href="#experience">Experience</a>
+  <a href="#projects">Projects</a>
+  <a href="visualizations.html">Visualizations</a>
+  <a href="#skills">Skills</a>
+  <span class="sp"></span>
+  <span class="st"><span class="dot"></span>Open to AI engineering roles</span>
+</div>
+
+<main id="top">
+  <section class="hero">
     <div>
       <h1>Gordon Elnagar</h1>
-      <p class="tag">AI engineering · Financial &amp; legal data · Data visualization</p>
-      <nav>
-        <!-- CV, Email and LinkedIn links go here once chosen -->
-      </nav>
+      <p class="lede">Senior Research Assistant at the Federal Reserve, building AI tools on large financial and legal datasets. Looking for AI engineering and forward-deployed AI engineering roles.</p>
+      <p class="hint">Click any layer of the map to jump there.</p>
+      <!-- CV, Email and LinkedIn links go here once chosen -->
     </div>
-  </header>
-
-  <section>
-    <p>I'm a Senior Research Assistant in the Quantitative Risk Analysis section at the Federal Reserve, where I support six economists at once on commodity and futures policy and research. It's a demanding role, and I value the challenge. My work began in research and has moved toward policy. These days I'm mostly forward-deployed: building AI tools on large financial and legal datasets for my section and others across the organization.</p>
-    <p>I still enjoy research, but I'm more and more drawn to building things properly. I'm looking for full-time AI engineering and forward-deployed AI engineering roles.</p>
-    <p>I also care a lot about visualizing data. That's what drives my passion project, an interactive historical map of Tripoli. See more on my <a href="visualizations.html">Visualizations</a> page.</p>
+<!-- diagram:start -->
+<svg class="dgm" viewBox="0 0 1000 800" role="img" aria-labelledby="dgm-t">
+<title id="dgm-t">A map of this site: experience, projects and visualizations sit on top of methods, which sit on data and tools. Each layer is a link.</title>
+<defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5"/></pattern></defs>
+<g class="wire"><path d="M125,219 C125,270.25 260,270.25 260,321.5"/><path d="M140,219 C140,270.25 280,270.25 280,321.5"/><path d="M155,219 C155,270.25 300,270.25 300,321.5"/><path d="M170,219 C170,270.25 320,270.25 320,321.5"/><path d="M185,219 C185,270.25 340,270.25 340,321.5"/><path d="M200,219 C200,270.25 360,270.25 360,321.5"/><path d="M215,219 C215,270.25 380,270.25 380,321.5"/></g>
+<g class="wire"><path d="M455,219 C455,236.5 440,236.5 440,254"/><path d="M470,219 C470,236.5 460,236.5 460,254"/><path d="M485,219 C485,236.5 480,236.5 480,254"/><path d="M500,219 C500,236.5 500,236.5 500,254"/><path d="M515,219 C515,236.5 520,236.5 520,254"/><path d="M530,219 C530,236.5 540,236.5 540,254"/><path d="M545,219 C545,236.5 560,236.5 560,254"/></g>
+<g class="wire"><path d="M785,219 C785,270.25 620,270.25 620,321.5"/><path d="M800,219 C800,270.25 640,270.25 640,321.5"/><path d="M815,219 C815,270.25 660,270.25 660,321.5"/><path d="M830,219 C830,270.25 680,270.25 680,321.5"/><path d="M845,219 C845,270.25 700,270.25 700,321.5"/><path d="M860,219 C860,270.25 720,270.25 720,321.5"/><path d="M875,219 C875,270.25 740,270.25 740,321.5"/></g>
+<g class="wire"><path d="M300,511.5 C300,574.75 245,574.75 245,638"/><path d="M320,511.5 C320,574.75 260,574.75 260,638"/><path d="M340,511.5 C340,574.75 275,574.75 275,638"/><path d="M360,511.5 C360,574.75 290,574.75 290,638"/><path d="M380,511.5 C380,574.75 305,574.75 305,638"/><path d="M400,511.5 C400,574.75 320,574.75 320,638"/><path d="M420,511.5 C420,574.75 335,574.75 335,638"/></g>
+<g class="wire"><path d="M580,511.5 C580,574.75 665,574.75 665,638"/><path d="M600,511.5 C600,574.75 680,574.75 680,638"/><path d="M620,511.5 C620,574.75 695,574.75 695,638"/><path d="M640,511.5 C640,574.75 710,574.75 710,638"/><path d="M660,511.5 C660,574.75 725,574.75 725,638"/><path d="M680,511.5 C680,574.75 740,574.75 740,638"/><path d="M700,511.5 C700,574.75 755,574.75 755,638"/></g>
+<a href="#skills" class="layer" aria-label="Methods: jump to skills"><g class="slab ">
+    <path class="side" d="M100,400 L500,550 L500,564 L100,414Z"/>
+    <path class="side" d="M500,550 L900,400 L900,414 L500,564Z"/>
+    <path class="top" d="M100,400 L500,250 L900,400 L500,550Z"/>
+  </g>
+<g class="edge"><path d="M500,300 L375,365"/><path d="M500,300 L628,352"/><path d="M375,365 L505,445"/><path d="M628,352 L690,432"/><path d="M505,445 L690,432"/><path d="M375,365 L360,455"/><path d="M360,455 L505,445"/><path d="M500,300 L505,445"/></g>
+<ellipse class="pad" cx="500" cy="304" rx="30" ry="12"/><g class="cyl"><path d="M489,288 V302 A11 4 0 0 0 511,302 V288"/><ellipse class="fill" cx="500" cy="288" rx="11" ry="4"/><path d="M489,295 A11 4 0 0 0 511,295"/></g><g class="pill "><rect x="531" y="291" width="43.6" height="22" rx="11"/><text x="552.8" y="306">RAG</text></g>
+<ellipse class="pad" cx="375" cy="369" rx="30" ry="12"/><g class="cube"><path class="top" d="M364,353.5 L375,348 L386,353.5 L375,359Z"/><path class="side" d="M364,353.5 L375,359 L375,370 L364,364.5Z"/><path class="side" d="M375,359 L386,353.5 L386,364.5 L375,370Z"/></g><g class="pill "><rect x="406" y="356" width="65.2" height="22" rx="11"/><text x="438.6" y="371">Agents</text></g>
+<ellipse class="pad" cx="628" cy="356" rx="30" ry="12"/><g class="cube"><path class="top" d="M617,340.5 L628,335 L639,340.5 L628,346Z"/><path class="side" d="M617,340.5 L628,346 L628,357 L617,351.5Z"/><path class="side" d="M628,346 L639,340.5 L639,351.5 L628,357Z"/></g><g class="pill "><rect x="659" y="343" width="94" height="22" rx="11"/><text x="706" y="358">Ontologies</text></g>
+<ellipse class="pad" cx="505" cy="449" rx="30" ry="12"/><g class="cyl"><path d="M494,433 V447 A11 4 0 0 0 516,447 V433"/><ellipse class="fill" cx="505" cy="433" rx="11" ry="4"/><path d="M494,440 A11 4 0 0 0 516,440"/></g><g class="pill "><rect x="536" y="436" width="108.4" height="22" rx="11"/><text x="590.2" y="451">Econometrics</text></g>
+<ellipse class="pad" cx="690" cy="436" rx="30" ry="12"/><g class="cube"><path class="top" d="M679,420.5 L690,415 L701,420.5 L690,426Z"/><path class="side" d="M679,420.5 L690,426 L690,437 L679,431.5Z"/><path class="side" d="M690,426 L701,420.5 L701,431.5 L690,437Z"/></g><g class="pill "><rect x="721" y="423" width="72.4" height="22" rx="11"/><text x="757.2" y="438">Mapping</text></g>
+<ellipse class="pad" cx="360" cy="459" rx="30" ry="12"/><g class="cube"><path class="top" d="M349,443.5 L360,438 L371,443.5 L360,449Z"/><path class="side" d="M349,443.5 L360,449 L360,460 L349,454.5Z"/><path class="side" d="M360,449 L371,443.5 L371,454.5 L360,460Z"/></g><g class="pill "><rect x="391" y="446" width="101.2" height="22" rx="11"/><text x="441.6" y="461">Game theory</text></g>
+<text class="cap" x="500" y="598">Methods</text></a>
+<a href="#experience" class="layer" aria-label="Experience"><g class="slab ">
+    <path class="side" d="M35,150 L170,205 L170,219 L35,164Z"/>
+    <path class="side" d="M170,205 L305,150 L305,164 L170,219Z"/>
+    <path class="top" d="M35,150 L170,95 L305,150 L170,205Z"/>
+  </g>
+<g class="screen"><rect x="100" y="88" width="68" height="42" rx="2"/><rect class="fill" x="110" y="112" width="6" height="10"/><rect class="fill" x="120" y="104" width="6" height="18"/><rect class="fill" x="130" y="109" width="6" height="13"/><rect class="fill" x="140" y="98" width="6" height="24"/><rect class="fill" x="150" y="106" width="6" height="16"/><path d="M134,130 V138 M124,138 H144"/></g>
+<g class="screen"><rect x="172" y="96" width="68" height="42" rx="2"/><polyline class="ln" points="180,126 192,116 204,121 216,108 230,112"/><circle class="fill" cx="216" cy="108" r="3"/><path d="M206,138 V146 M196,146 H216"/></g>
+<text class="cap" x="170" y="67">Experience</text></a>
+<a href="#projects" class="layer" aria-label="Projects"><g class="slab ">
+    <path class="side" d="M365,150 L500,205 L500,219 L365,164Z"/>
+    <path class="side" d="M500,205 L635,150 L635,164 L500,219Z"/>
+    <path class="top" d="M365,150 L500,95 L635,150 L500,205Z"/>
+  </g>
+<g class="screen"><rect x="430" y="88" width="68" height="42" rx="2"/><rect class="fill" x="456" y="95" width="16" height="7"/><rect x="440" y="112" width="14" height="7"/><rect x="474" y="112" width="14" height="7"/><path class="ln" d="M464,102 V107 H447 V112 M464,107 H481 V112"/><path d="M464,130 V138 M454,138 H474"/></g>
+<g class="screen"><rect x="502" y="96" width="68" height="42" rx="2"/><rect class="fill" x="528" y="103" width="16" height="7"/><rect x="512" y="120" width="14" height="7"/><rect x="546" y="120" width="14" height="7"/><path class="ln" d="M536,110 V115 H519 V120 M536,115 H553 V120"/><path d="M536,138 V146 M526,146 H546"/></g>
+<text class="cap" x="500" y="67">Projects</text></a>
+<a href="visualizations.html" class="layer" aria-label="Visualizations"><g class="slab ">
+    <path class="side" d="M695,150 L830,205 L830,219 L695,164Z"/>
+    <path class="side" d="M830,205 L965,150 L965,164 L830,219Z"/>
+    <path class="top" d="M695,150 L830,95 L965,150 L830,205Z"/>
+  </g>
+<g class="screen"><rect x="760" y="88" width="68" height="42" rx="2"/><path class="ln" d="M766,118 Q782,94 796,110 T822,100"/><circle class="fill" cx="780" cy="108" r="3"/><circle class="fill" cx="808" cy="106" r="3"/><circle cx="794" cy="118" r="3"/><path d="M794,130 V138 M784,138 H804"/></g>
+<g class="screen"><rect x="832" y="96" width="68" height="42" rx="2"/><polyline class="ln" points="840,126 852,116 864,121 876,108 890,112"/><circle class="fill" cx="876" cy="108" r="3"/><path d="M866,138 V146 M856,146 H876"/></g>
+<text class="cap" x="830" y="67">Visualizations</text></a>
+<a href="#skills" class="layer" aria-label="Data: jump to skills"><g class="slab ">
+    <path class="side" d="M130,690 L290,748 L290,762 L130,704Z"/>
+    <path class="side" d="M290,748 L450,690 L450,704 L290,762Z"/>
+    <path class="top" d="M130,690 L290,632 L450,690 L290,748Z"/>
+  </g>
+<g class="cyl"><path d="M187,662 V676 A11 4 0 0 0 209,676 V662"/><ellipse class="fill" cx="198" cy="662" rx="11" ry="4"/><path d="M187,669 A11 4 0 0 0 209,669"/></g>
+<g class="pill sm"><rect x="154.6" y="687" width="86.8" height="22" rx="11"/><text x="198" y="702">Financial</text></g>
+<g class="cyl"><path d="M279,662 V676 A11 4 0 0 0 301,676 V662"/><ellipse class="fill" cx="290" cy="662" rx="11" ry="4"/><path d="M279,669 A11 4 0 0 0 301,669"/></g>
+<g class="pill sm"><rect x="261" y="687" width="58" height="22" rx="11"/><text x="290" y="702">Legal</text></g>
+<g class="cyl"><path d="M371,662 V676 A11 4 0 0 0 393,676 V662"/><ellipse class="fill" cx="382" cy="662" rx="11" ry="4"/><path d="M371,669 A11 4 0 0 0 393,669"/></g>
+<g class="pill sm"><rect x="342.2" y="687" width="79.6" height="22" rx="11"/><text x="382" y="702">Archival</text></g>
+<text class="cap" x="290" y="796">Data</text></a>
+<a href="#skills" class="layer" aria-label="Tools: jump to skills"><g class="slab ">
+    <path class="side" d="M550,690 L710,748 L710,762 L550,704Z"/>
+    <path class="side" d="M710,748 L870,690 L870,704 L710,762Z"/>
+    <path class="top" d="M550,690 L710,632 L870,690 L710,748Z"/>
+  </g>
+<g class="cube"><path class="top" d="M607,666.5 L618,661 L629,666.5 L618,672Z"/><path class="side" d="M607,666.5 L618,672 L618,683 L607,677.5Z"/><path class="side" d="M618,672 L629,666.5 L629,677.5 L618,683Z"/></g>
+<g class="pill sm"><rect x="585.4" y="687" width="65.2" height="22" rx="11"/><text x="618" y="702">Python</text></g>
+<g class="cube"><path class="top" d="M699,666.5 L710,661 L721,666.5 L710,672Z"/><path class="side" d="M699,666.5 L710,672 L710,683 L699,677.5Z"/><path class="side" d="M710,672 L721,666.5 L721,677.5 L710,683Z"/></g>
+<g class="pill sm"><rect x="673.8" y="687" width="72.4" height="22" rx="11"/><text x="710" y="702">PyTorch</text></g>
+<g class="cube"><path class="top" d="M791,666.5 L802,661 L813,666.5 L802,672Z"/><path class="side" d="M791,666.5 L802,672 L802,683 L791,677.5Z"/><path class="side" d="M802,672 L813,666.5 L813,677.5 L802,683Z"/></g>
+<g class="pill sm"><rect x="762.2" y="687" width="79.6" height="22" rx="11"/><text x="802" y="702">Postgres</text></g>
+<text class="cap" x="710" y="796">Tools</text></a>
+<g class="card"><path class="leader" d="M150,330 L246,368"/><rect x="18" y="250" width="160" height="92" rx="4"/>
+<text class="k" x="30" y="272">Subject</text><text class="v" x="166" y="272">G-0001</text>
+<line x1="30" y1="281" x2="166" y2="281"/>
+<text class="k" x="30" y="299">Role</text><text class="v" x="166" y="299">Sr. RA</text>
+<text class="k" x="30" y="316">Seeking</text><text class="v" x="166" y="316">AI eng.</text>
+<text class="k" x="30" y="333">Status</text><text class="v hi" x="166" y="333">Open</text></g>
+</svg>
+<!-- diagram:end -->
   </section>
 
-  <h2>Experience</h2>
-  <ul class="items">
-    <li><span class="t">Federal Reserve, Quantitative Risk Analysis</span>
-        <span class="m">Senior Research Assistant, Feb 2026–present · Junior Research Assistant, Sept 2024–Feb 2026</span>
-        <ul class="sub">
-          <li><b>RAG system</b> for technical transaction documents, deployed to an entire division wing. It uses multi-stage retrieval, with Titan embeddings and pgvector, then Claude Haiku to rank chunks and Claude Sonnet to answer.</li>
-          <li><b>Voice-to-text tool</b> for accessibility, built on Whisper (90.7% word accuracy) and moved from prototype onto a locked-down federal machine.</li>
-          <li><b>Data-extraction ontology</b> that lets staff pick the data and source they need and pull it raw or cleaned.</li>
-          <li><b>Agentic plotting tool</b> that produces charts in Federal Reserve house style.</li>
-          <li><b>Hundreds of internal sites and monitoring dashboards</b>, built on existing Apache/PHP infrastructure.</li>
-        </ul></li>
-  </ul>
+  <section class="sec" id="summary">
+    <div class="sh"><h2>Summary</h2><span class="n">01</span></div>
+    <div class="box"><div class="bx">
+      <p>I'm a Senior Research Assistant in the Quantitative Risk Analysis section at the Federal Reserve, where I support six economists at once on commodity and futures policy and research. It's a demanding role, and I value the challenge. My work began in research and has moved toward policy. These days I'm mostly forward-deployed: building AI tools on large financial and legal datasets for my section and others across the organization.</p>
+      <p>I still enjoy research, but I'm more and more drawn to building things properly. I also care a lot about visualizing data. See my <a href="visualizations.html">visualizations</a>.</p>
+    </div></div>
+  </section>
 
-  <h2>Projects</h2>
-  <ul class="items">
-    <li><span class="t"><a href="/libya-project/">Tripoli: Open Source</a></span>
-        <span class="m">Interactive historical map of Tripoli, 1911–present · Pre-release</span>
-        <span class="d">An open-source intelligence tool covering history, intelligence and lived-experience testimony. It maps the relationships among 10,000 documents and adds community notes from survivors, each one sourced and marked verified or unverified.</span></li>
-    <li><span class="t">GTL Load Desk</span>
-        <span class="m">AI pipeline for a resale business · Deploying December 2026</span>
-        <span class="d">Procurement, pricing and sales for a family business: a database, bidding formulas based on auction theory, an MCP server for Claude, and a phone app. AI proposes; people decide.</span></li>
-  </ul>
+  <section class="sec" id="experience">
+    <div class="sh"><h2>Experience</h2><span class="n">02</span></div>
+    <div class="box"><div class="bx">
+      <div class="row"><div><div class="t">Federal Reserve, Quantitative Risk Analysis</div>
+        <div class="m">Senior Research Assistant, Feb 2026–present · Junior Research Assistant, Sept 2024–Feb 2026</div></div>
+        <span class="tg on">Active</span></div>
+      <ul class="log">
+        <li><b>RAG system</b> for technical transaction documents, deployed to an entire division wing. It uses multi-stage retrieval, with Titan embeddings and pgvector, then Claude Haiku to rank chunks and Claude Sonnet to answer.</li>
+        <li><b>Voice-to-text tool</b> for accessibility, built on Whisper (90.7% word accuracy) and moved from prototype onto a locked-down federal machine.</li>
+        <li><b>Data-extraction ontology</b> that lets staff pick the data and source they need and pull it raw or cleaned.</li>
+        <li><b>Agentic plotting tool</b> that produces charts in Federal Reserve house style.</li>
+        <li><b>Hundreds of internal sites and monitoring dashboards</b>, built on existing Apache/PHP infrastructure.</li>
+      </ul>
+    </div></div>
+  </section>
 
-  <h2>Research</h2>
-  <ul class="items">
-    <li><span class="t">Commodity markets paper</span> <span class="m">Co-author · In progress</span></li>
-    <li><span class="t">Information theory paper</span> <span class="m">Co-author · In progress</span></li>
-  </ul>
+  <section class="sec" id="projects">
+    <div class="sh"><h2>Projects</h2><span class="n">03</span></div>
+    <div class="two">
+      <a class="box card" href="/libya-project/">
+        <div class="thumb"><img src="img/libya.png" alt="Map of Tripoli with color-coded pins for prisons, airstrikes, battles and other events" loading="lazy"></div>
+        <div class="cap"><div class="row"><span class="t">Tripoli: Open Source</span><span class="tg">Pre-release</span></div>
+          <p>Interactive historical map of Tripoli, 1911–present.</p><p class="go">Open map ↗</p></div>
+      </a>
+      <div class="box"><div class="bx">
+        <div class="row"><span class="t">GTL Load Desk</span><span class="tg">Dec 2026</span></div>
+        <div class="m">AI pipeline for a resale business</div>
+        <p style="margin-top:8px">Procurement, pricing and sales for a family business: a database, bidding formulas based on auction theory, an MCP server for Claude, and a phone app. AI proposes; people decide.</p>
+      </div></div>
+    </div>
+  </section>
 
-  <h2>Education</h2>
-  <ul class="items">
-    <li><span class="t">Pomona College</span>
-        <span class="m">B.A., Mathematics and Economics (double major) · 2024</span></li>
-  </ul>
+  <section class="sec" id="research">
+    <div class="sh"><h2>Research</h2><span class="n">04</span></div>
+    <div class="two">
+      <div class="box"><div class="bx"><div class="row"><span class="t">Commodity markets paper</span><span class="tg">In progress</span></div><div class="m">Co-author</div></div></div>
+      <div class="box"><div class="bx"><div class="row"><span class="t">Information theory paper</span><span class="tg">In progress</span></div><div class="m">Co-author</div></div></div>
+    </div>
+  </section>
 
-  <h2>Skills</h2>
-  <p><b>Languages:</b> Python, R, PHP, LaTeX<br>
-     <b>Tools:</b> PyTorch, Git, Apache, FinBERT, PostgreSQL / pgvector<br>
-     <b>Areas:</b> retrieval-augmented generation, agentic tooling, machine learning, econometrics, statistics, game theory</p>
-
-  <footer>© <span id="y"></span> Gordon Elnagar</footer>
+  <section class="sec" id="skills">
+    <div class="sh"><h2>Skills &amp; education</h2><span class="n">05</span></div>
+    <div class="two">
+      <div class="box"><div class="bx">
+        <div class="k">Methods</div>
+        <div class="chips"><span class="chip a">RAG</span><span class="chip a">Agentic tooling</span><span class="chip">Ontologies</span><span class="chip">Machine learning</span><span class="chip">Econometrics</span><span class="chip">Statistics</span><span class="chip">Game theory</span></div>
+        <div class="k">Languages &amp; tools</div>
+        <div class="chips"><span class="chip a">Python</span><span class="chip">R</span><span class="chip">PHP</span><span class="chip">LaTeX</span><span class="chip">PyTorch</span><span class="chip">PostgreSQL / pgvector</span><span class="chip">Git</span><span class="chip">Apache</span><span class="chip">FinBERT</span></div>
+      </div></div>
+      <div class="box"><div class="bx">
+        <div class="k">Education</div>
+        <div class="t">Pomona College</div>
+        <div class="m">B.A., Mathematics and Economics (double major) · 2024</div>
+      </div></div>
+    </div>
+  </section>
 </main>
+
+<footer><span>© <span id="y"></span> Gordon Elnagar</span><span>gordonelnagar.dev</span></footer>
 <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
 </body>
 </html>

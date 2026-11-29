@@ -5,32 +5,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Visualizations · Gordon Elnagar</title>
 <meta name="description" content="Data visualization projects by Gordon Elnagar.">
+<meta name="theme-color" content="#f6f5f1">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="bar">
+  <span class="id">G. Elnagar</span>
+  <a href="./">Overview</a>
+  <a href="./#experience">Experience</a>
+  <a href="./#projects">Projects</a>
+  <a href="visualizations.html" aria-current="page">Visualizations</a>
+  <a href="./#skills">Skills</a>
+  <span class="sp"></span>
+  <span class="st"><span class="dot"></span>Open to AI engineering roles</span>
+</div>
+
 <main>
-  <nav class="top"><a href="./">About</a><a href="visualizations.html" aria-current="page">Visualizations</a></nav>
-
-  <h1>Visualizations</h1>
-  <p class="tag">Maps and models that make data readable.</p>
-
-  <h2>Projects</h2>
-  <div class="grid">
-    <a class="card" href="/libya-project/">
-      <div class="thumb"><img src="img/libya.png" alt="Map of Tripoli with color-coded pins for prisons, airstrikes, battles and other events" loading="lazy"></div>
-      <h3>Tripoli: Open Source</h3>
-      <p>Interactive historical map of Tripoli, 1911 to the present. It links 10,000 documents with survivor testimony, and each note is sourced.</p>
-    </a>
-
-    <a class="card" href="/nmac/nmac-map.html">
-      <div class="thumb"><img src="img/nmac.png" alt="Map of the Ypres front in 1915 with the ground lost to the first gas attack shaded, beside a bar chart of ground lost per attack" loading="lazy"></div>
-      <h3>How fast does a new method of attack wear off?</h3>
-      <p>War counterfactuals from the Western Front, 1915–16. It turns the British Official History into sourced case records and fits a small trench-combat model. Pilot.</p>
-    </a>
+  <div class="head">
+    <div class="sh"><h2>Visualizations</h2><span class="n">2 items</span></div>
+    <h1>Maps and models that make data readable</h1>
   </div>
 
-  <footer>© <span id="y"></span> Gordon Elnagar</footer>
+  <div class="grid" style="margin-top:18px">
+    <a class="box card" href="/libya-project/">
+      <div class="thumb"><img src="img/libya.png" alt="Map of Tripoli with color-coded pins for prisons, airstrikes, battles and other events" loading="lazy"></div>
+      <div class="cap"><div class="row"><span class="t">Tripoli: Open Source</span><span class="tg">Map</span></div>
+        <p>Interactive historical map of Tripoli, 1911 to the present.</p><p class="go">Open ↗</p></div>
+    </a>
+    <a class="box card" href="/nmac/nmac-map.html">
+      <div class="thumb"><img src="img/nmac.png" alt="Map of the Ypres front in 1915 with the ground lost to the first gas attack shaded, beside a bar chart of ground lost per attack" loading="lazy"></div>
+      <div class="cap"><div class="row"><span class="t">How fast does a new method of attack wear off?</span><span class="tg">Model</span></div>
+        <p>War counterfactuals from the Western Front, 1915–16. It turns the British Official History into sourced case records and fits a small trench-combat model. Pilot.</p><p class="go">Open ↗</p></div>
+    </a>
+  </div>
 </main>
+
+<footer><span>© <span id="y"></span> Gordon Elnagar</span><span>gordonelnagar.dev</span></footer>
 <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
 </body>
 </html>
