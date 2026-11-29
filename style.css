@@ -175,7 +175,7 @@ footer { border-top: 1.5px solid var(--ink); background: var(--card); padding: 1
 .dgm [data-tip]:hover > path:not(.hitp), .dgm .wire[data-tip]:hover > path { stroke: var(--acc); }
 .dtip { position: fixed; z-index: 50; max-width: 270px; padding: 7px 10px; background: var(--card); color: var(--ink); border: 1.5px solid var(--ink); box-shadow: var(--sh); font: 12.5px/1.4 var(--sans); pointer-events: none; display: none; }
 
-/* The Dispatch: newspaper layout, importance by size */
+/* Projects: newspaper layout, importance by size */
 .np { padding-top: 26px; }
 .mast { text-align: center; border-bottom: 4px double var(--ink); margin-bottom: 22px; }
 .mast-top, .mast-bot { display: flex; justify-content: space-between; gap: 12px; font: 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); padding: 8px 0; }
