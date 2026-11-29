@@ -96,9 +96,8 @@ body { font-feature-settings: "cv11", "ss01"; }
 .dgm .card .k { font: 10.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; fill: var(--dim); }
 .dgm .card .v { font: 600 11.5px var(--sans); fill: var(--ink); text-anchor: end; }
 .dgm .card .v.hi { fill: var(--acc); }
-.dgm a.layer { cursor: pointer; }
-.dgm a.layer:hover .slab .top, .dgm a.layer:focus-visible .slab .top { fill: var(--acc-soft); }
-.dgm a.layer:hover .cap { fill: var(--acc); }
+.dgm .layer:hover .slab .top { fill: var(--acc-soft); }
+.dgm .layer:hover .cap { fill: var(--acc); }
 .dgm a:focus { outline: none; }
 
 /* sections */
@@ -172,7 +171,6 @@ footer { border-top: 1.5px solid var(--ink); background: var(--card); padding: 1
 
 /* diagram hover explanations */
 .dgm .hit path, .dgm .hitp { fill: none; stroke: transparent; stroke-width: 14; pointer-events: stroke; marker-end: none; }
-.dgm [data-tip] { cursor: help; }
-.dgm a[data-tip] { cursor: pointer; }
+.dgm [data-tip] { cursor: default; }
 .dgm [data-tip]:hover > path:not(.hitp), .dgm .wire[data-tip]:hover > path { stroke: var(--acc); }
 .dtip { position: fixed; z-index: 50; max-width: 270px; padding: 7px 10px; background: var(--card); color: var(--ink); border: 1.5px solid var(--ink); box-shadow: var(--sh); font: 12.5px/1.4 var(--sans); pointer-events: none; display: none; }

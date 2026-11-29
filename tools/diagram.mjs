@@ -80,9 +80,9 @@ const TY = 150, TW = 135, TH = 55;
 const M = { cx: 500, cy: 400, w: 400, h: 150 };
 const BY = 700, BW = 165, BH = 60;
 const top = {
-  reports: { cx: 170, t: 'Reports: written findings with sources. Click for research.', w: 'Agentic RAG answers, with citations, become written reports.', label: 'Reports', href: '#research', screens: [['doc', -70, -62], ['chartdoc', 2, -54]] },
-  tables:  { cx: 500, t: 'Tabular output: clean tables ready for analysis. Click for experience.', w: 'The Economist AI’s calls become tables.', label: 'Tabular output', href: '#experience', screens: [['table', -70, -62], ['table', 2, -54]] },
-  viz:     { cx: 830, t: 'Visualizations: interactive maps and charts. Click to open them.', w: 'The plotting agent’s charts and maps become visualizations.', label: 'Visualizations', href: 'visualizations.html', screens: [['map', -70, -62], ['line', 2, -54]] },
+  reports: { cx: 170, t: 'Reports: written findings with sources.', w: 'Agentic RAG answers, with citations, become written reports.', label: 'Reports', href: '#research', screens: [['doc', -70, -62], ['chartdoc', 2, -54]] },
+  tables:  { cx: 500, t: 'Tabular output: clean tables ready for analysis.', w: 'The Economist AI’s calls become tables.', label: 'Tabular output', href: '#experience', screens: [['table', -70, -62], ['table', 2, -54]] },
+  viz:     { cx: 830, t: 'Visualizations: interactive maps and charts.', w: 'The plotting agent’s charts and maps become visualizations.', label: 'Visualizations', href: 'visualizations.html', screens: [['map', -70, -62], ['line', 2, -54]] },
 };
 const bot = {
   lake:      { cx: 290, t: 'Data lake: raw, high-frequency text, stored as-is until an agent reads it.', w: 'Raw text flows up to the extraction agent.', tips: ['Filings: legal and regulatory text, mined for facts.', 'Transcripts: meetings and calls, parsed for who said what.', 'News: read at high frequency for events and signals.'], label: 'Data lake', sub: 'Raw, high-frequency text', icon: docs, items: ['Filings', 'Transcripts', 'News'] },
@@ -133,7 +133,7 @@ out.push(`<svg class="dgm" viewBox="0 0 ${W} ${H}" role="img" aria-label="A data
 
 for (const s of Object.values(top)) { const tx = s.cx < 500 ? s.cx + 150 : s.cx > 500 ? s.cx - 150 : 500; out.push(bundle(s.cx, TY + TH + T, tx, f(mTop(tx)) + 4, 7, 90, 120, s.w)); }
 for (const s of Object.values(bot)) { const sx = s.cx < 500 ? 340 : 660; out.push(bundle(sx, f(mBot(sx)), s.cx, BY - BH + 6, 7, 120, 90, s.w)); }
-out.push(`<a href="#experience" class="layer" aria-label="Agentic layer: jump to experience"${tip('Agentic layer: specialized agents, each doing one job, fed by one pipeline.')}>${slab(M)}</a>`);
+out.push(`<g class="layer" aria-label="Agentic layer"${tip('Agentic layer: specialized agents, each doing one job, fed by one pipeline.')}>${slab(M)}</g>`);
 const line = s => { const d = `M${s.a[0]},${s.a[1]} L${s.a[2]},${s.a[3]}`; return `<g${tip(flowTip[s.ends.join('-')])}><path d="${d}" marker-end="url(#arr)"/><path class="hitp" d="${d}"/></g>`; };
 out.push('<g class="flow">' + segs.filter(s => s.cls === 'flow').map(line).join('') + '</g>');
 for (const n of Object.values(N)) {
@@ -145,14 +145,14 @@ out.push(`<g${tip('Gordon, the AI engineer: builds every agent and keeps the sys
 out.push(`<text class="cap" x="${M.cx}" y="${M.cy + M.h + T + 34}">Agentic layer</text>`);
 
 for (const s of Object.values(top)) {
-  out.push(`<a href="${s.href}" class="layer" aria-label="${s.label}"${tip(s.t)}>${slab({ cx: s.cx, cy: TY, w: TW, h: TH })}`);
+  out.push(`<g class="layer" aria-label="${s.label}"${tip(s.t)}>${slab({ cx: s.cx, cy: TY, w: TW, h: TH })}`);
   for (const [k, dx, dy] of s.screens) out.push(screen(s.cx + dx, TY + dy, k));
-  out.push(`<text class="cap" x="${s.cx}" y="${TY - TH - 28}">${s.label}</text></a>`);
+  out.push(`<text class="cap" x="${s.cx}" y="${TY - TH - 28}">${s.label}</text></g>`);
 }
 for (const s of Object.values(bot)) {
-  out.push(`<a href="#skills" class="layer" aria-label="${s.label}: ${s.sub}"${tip(s.t)}>${slab({ cx: s.cx, cy: BY, w: BW, h: BH })}`);
+  out.push(`<g class="layer" aria-label="${s.label}: ${s.sub}"${tip(s.t)}>${slab({ cx: s.cx, cy: BY, w: BW, h: BH })}`);
   s.items.forEach((it, i) => { const x = s.cx - 72 + i * 72; out.push(`<g${tip(s.tips[i])}>${s.icon(x, BY - 26)}${tag(x, BY, it, 'sm')}</g>`); });
-  out.push(`<text class="cap" x="${s.cx}" y="${BY + BH + T + 30}">${s.label}</text><text class="sub" x="${s.cx}" y="${BY + BH + T + 50}">${s.sub}</text></a>`);
+  out.push(`<text class="cap" x="${s.cx}" y="${BY + BH + T + 30}">${s.label}</text><text class="sub" x="${s.cx}" y="${BY + BH + T + 50}">${s.sub}</text></g>`);
 }
 
 const card = (x, y, w, title, rows, leader) => {
