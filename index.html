@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gordon Elnagar</title>
-<meta name="description" content="Gordon Elnagar — economics and data research.">
+<meta name="description" content="Gordon Elnagar — AI engineering, financial and legal data, policy research.">
 <style>
   :root {
     --bg: #fbfaf7; --ink: #1d1d1b; --muted: #6b6a66; --rule: #e4e1da; --accent: #8a3b12;
@@ -26,9 +26,12 @@
   h2 { font-family: var(--sans); font-size: .8rem; letter-spacing: .12em; text-transform: uppercase;
        color: var(--muted); font-weight: 600; margin: 3rem 0 1rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
   ul.items { list-style: none; padding: 0; margin: 0; }
-  ul.items li { margin-bottom: 1.1rem; }
+  ul.items > li { margin-bottom: 1.4rem; }
   .t { font-weight: 600; }
   .m { display: block; color: var(--muted); font-size: .9rem; font-family: var(--sans); }
+  .d { display: block; margin-top: .3rem; }
+  ul.sub { margin: .4rem 0 0; padding-left: 1.1rem; }
+  ul.sub li { margin-bottom: .35rem; }
   footer { margin-top: 4rem; color: var(--muted); font-family: var(--sans); font-size: .8rem; }
   @media (max-width: 520px) { header { flex-direction: column; align-items: flex-start; } }
 </style>
@@ -39,7 +42,7 @@
     <img src="photo.jpg" alt="Photo of Gordon Elnagar" onerror="this.remove()">
     <div>
       <h1>Gordon Elnagar</h1>
-      <p class="tag">AI engineering · Financial &amp; legal data · Policy research</p>
+      <p class="tag">AI engineering · Financial &amp; legal data · Data visualization</p>
       <nav>
         <a href="cv.pdf">CV</a>
         <a href="mailto:EMAIL_HERE">Email</a>
@@ -49,39 +52,51 @@
   </header>
 
   <section>
-    <p>I'm a Senior Research Assistant in the Quantitative Risk Analysis section of the Division of Reserve Bank Operations and Payment Systems at the Federal Reserve Board. I work in a section of six economists, which is unusual at the Fed. My work began in research and has moved toward policy. These days I'm mostly forward-deployed, building with large financial and legal datasets.</p>
+    <p>I'm a Senior Research Assistant in the Quantitative Risk Analysis section at the Federal Reserve, where I support six economists at once on commodity and futures policy and research. It's a demanding role, and I value the challenge. My work began in research and has moved toward policy. These days I'm mostly forward-deployed: building AI tools on large financial and legal datasets for my section and others across the organization.</p>
     <p>I still enjoy research, but I'm more and more drawn to building things properly. I'm looking for full-time AI engineering and forward-deployed AI engineering roles.</p>
-    <p>I also care a lot about visualizing data. That's what drives my passion project, the Libya Project.</p>
+    <p>I also care a lot about visualizing data. That's what drives my passion project, an interactive historical map of Tripoli.</p>
   </section>
 
-  <h2>Research</h2>
+  <h2>Experience</h2>
   <ul class="items">
-    <li><span class="t">Senior thesis</span>
-        <span class="m">Details in my <a href="cv.pdf">CV</a></span></li>
-    <li><span class="t">Two projects in progress</span>
-        <span class="m">More soon</span></li>
+    <li><span class="t">Federal Reserve, Quantitative Risk Analysis</span>
+        <span class="m">Senior Research Assistant, Feb 2026–present · Junior Research Assistant, Sept 2024–Feb 2026</span>
+        <ul class="sub">
+          <li><b>RAG system</b> for technical transaction documents, deployed to an entire division wing. It uses multi-stage retrieval, with Titan embeddings and pgvector, then Claude Haiku to rank chunks and Claude Sonnet to answer.</li>
+          <li><b>Voice-to-text tool</b> for accessibility, built on Whisper (90.7% word accuracy) and moved from prototype onto a locked-down federal machine.</li>
+          <li><b>Data-extraction ontology</b> that lets staff pick the data and source they need and pull it raw or cleaned.</li>
+          <li><b>Agentic plotting tool</b> that produces charts in Federal Reserve house style.</li>
+          <li><b>Hundreds of internal sites and monitoring dashboards</b>, built on existing Apache/PHP infrastructure.</li>
+        </ul></li>
   </ul>
 
   <h2>Projects</h2>
   <ul class="items">
-    <li><span class="t">The Libya Project</span>
-        <span class="m">Passion project in data visualization · [one line on what it shows] · [link]</span></li>
+    <li><span class="t"><a href="/libya-project/">Tripoli: Open Source</a></span>
+        <span class="m">Interactive historical map of Tripoli, 1911–present · Pre-release</span>
+        <span class="d">An open-source intelligence tool covering history, intelligence and lived-experience testimony. It maps the relationships among 10,000 documents and adds community notes from survivors, each one sourced and marked verified or unverified.</span></li>
+    <li><span class="t">GTL Load Desk</span>
+        <span class="m">AI pipeline for a resale business · Deploying December 2026</span>
+        <span class="d">Procurement, pricing and sales for a family business: a database, bidding formulas based on auction theory, an MCP server for Claude, and a phone app. AI proposes; people decide.</span></li>
   </ul>
 
-  <h2>Experience</h2>
+  <h2>Research</h2>
   <ul class="items">
-    <li><span class="t">Senior Research Assistant, Federal Reserve Board</span>
-        <span class="m">Quantitative Risk Analysis, Reserve Bank Operations and Payment Systems · [start year]–present</span></li>
+    <li><span class="t">Commodity markets paper</span> <span class="m">Co-author · In progress</span></li>
+    <li><span class="t">Information theory paper</span> <span class="m">Co-author · In progress</span></li>
+    <li><span class="t">Senior thesis</span> <span class="m">Pomona College, 2024 · [title]</span></li>
   </ul>
 
   <h2>Education</h2>
   <ul class="items">
-    <li><span class="t">[Degree, major]</span>
-        <span class="m">[School, year]</span></li>
+    <li><span class="t">Pomona College</span>
+        <span class="m">B.A., Mathematics and Economics (double major) · 2024</span></li>
   </ul>
 
   <h2>Skills</h2>
-  <p>[Stata · Python · R · …]</p>
+  <p><b>Languages:</b> Python, R, PHP, LaTeX<br>
+     <b>Tools:</b> PyTorch, Git, Apache, FinBERT, PostgreSQL / pgvector<br>
+     <b>Areas:</b> retrieval-augmented generation, agentic tooling, machine learning, econometrics, statistics, game theory</p>
 
   <footer>© <span id="y"></span> Gordon Elnagar</footer>
 </main>
