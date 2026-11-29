@@ -1,14 +1,19 @@
 // Builds the layered line-art diagram and inlines it into index.html
 // between <!-- diagram:start --> and <!-- diagram:end -->.  Run: node tools/diagram.mjs
-// Story, bottom to top: a data lake (raw, high-frequency text) and a data warehouse
-// (traditional datasets) feed one agentic layer (pipeline -> agentic RAG + agents, with a
-// human overseeing), which produces reports, tables and visualizations.
+// Story, bottom to top: a data lake (raw, high-frequency text) feeds an extraction agent and a
+// data warehouse (traditional datasets) feeds an ontology agent; both feed one data pipeline,
+// which feeds the agentic RAG, the Economist and the plotting agent. Those produce reports,
+// tables and visualizations. Gordon, the AI engineer, builds and runs all of it.
+// A layout check runs before writing: it fails if any box leaves its platform, any line
+// crosses a box it does not connect, two lines cross, or two boxes touch.
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const W = 1000, H = 830, T = 14;
 const f = n => Math.round(n * 10) / 10;
-const out = [];
+const out = [], problems = [];
+const CH = 6.7;                                   // approx. width of one 11.5px label character
 
+// ---------- shapes ----------
 function slab({ cx, cy, w, h }) {
   return `<g class="slab">
     <path class="side" d="M${cx - w},${cy} L${cx},${cy + h} L${cx},${cy + h + T} L${cx - w},${cy + T}Z"/>
@@ -16,17 +21,16 @@ function slab({ cx, cy, w, h }) {
     <path class="top" d="M${cx - w},${cy} L${cx},${cy - h} L${cx + w},${cy} L${cx},${cy + h}Z"/>
   </g>`;
 }
-const pillW = t => t.length * 7 + 22;
-const pill = (x, y, text, cls = '') => { const w = pillW(text); return `<g class="pill ${cls}"><rect x="${f(x - w / 2)}" y="${y - 11}" width="${f(w)}" height="22" rx="11"/><text x="${x}" y="${y + 4}">${text}</text></g>`; };
-
+const tagW = t => f(t.length * CH + 16);
+const tag = (x, y, text, cls = '') => { const w = tagW(text); return `<g class="tag ${cls}"><rect x="${f(x - w / 2)}" y="${y - 9}" width="${w}" height="18"/><text x="${x}" y="${y + 4}">${text}</text></g>`; };
 function screen(x, y, kind) {
   let inner = '';
   if (kind === 'doc') inner = `<rect class="fill" x="${x + 8}" y="${y + 7}" width="26" height="5"/>` + [0, 1, 2, 3].map(i => `<path class="ln2" d="M${x + 8},${y + 18 + i * 5.5} H${x + (i === 3 ? 40 : 60)}"/>`).join('');
-  if (kind === 'chartdoc') inner = `<path class="ln2" d="M${x + 8},${y + 9} H${x + 30} M${x + 8},${y + 15} H${x + 26}"/>` + [0, 1, 2].map(i => { const bh = [8, 14, 11][i]; return `<rect class="fill" x="${x + 38 + i * 8}" y="${y + 34 - bh}" width="5" height="${bh}"/>`; }).join('') + `<path class="ln2" d="M${x + 8},${y + 24} H${x + 30} M${x + 8},${y + 30} H${x + 24}"/>`;
+  if (kind === 'chartdoc') inner = `<path class="ln2" d="M${x + 8},${y + 9} H${x + 30} M${x + 8},${y + 15} H${x + 26} M${x + 8},${y + 24} H${x + 30} M${x + 8},${y + 30} H${x + 24}"/>` + [0, 1, 2].map(i => { const bh = [8, 14, 11][i]; return `<rect class="fill" x="${x + 38 + i * 8}" y="${y + 34 - bh}" width="5" height="${bh}"/>`; }).join('');
   if (kind === 'table') { inner = `<rect class="fill" x="${x + 6}" y="${y + 6}" width="56" height="7"/>`; for (let r = 0; r < 3; r++) inner += `<path class="ln2" d="M${x + 6},${y + 20 + r * 7} H${x + 62}"/>`; inner += `<path class="ln2" d="M${x + 24},${y + 6} V${y + 36} M${x + 43},${y + 6} V${y + 36}"/>`; }
-  if (kind === 'line') inner = `<polyline class="ln" points="${x + 8},${y + 30} ${x + 20},${y + 20} ${x + 32},${y + 25} ${x + 44},${y + 12} ${x + 58},${y + 16}"/><circle class="fill" cx="${x + 44}" cy="${y + 12}" r="3"/>`;
-  if (kind === 'map') inner = `<path class="ln" d="M${x + 6},${y + 30} Q${x + 22},${y + 6} ${x + 36},${y + 22} T${x + 62},${y + 12}"/><circle class="fill" cx="${x + 20}" cy="${y + 20}" r="3"/><circle class="fill" cx="${x + 48}" cy="${y + 18}" r="3"/><circle cx="${x + 34}" cy="${y + 30}" r="3"/>`;
-  return `<g class="screen"><rect x="${x}" y="${y}" width="68" height="42" rx="2"/>${inner}<path d="M${x + 34},${y + 42} V${y + 50} M${x + 24},${y + 50} H${x + 44}"/></g>`;
+  if (kind === 'line') inner = `<polyline class="ln" points="${x + 8},${y + 30} ${x + 20},${y + 20} ${x + 32},${y + 25} ${x + 44},${y + 12} ${x + 58},${y + 16}"/><rect class="fill" x="${x + 41}" y="${y + 9}" width="6" height="6"/>`;
+  if (kind === 'map') inner = `<polyline class="ln" points="${x + 6},${y + 30} ${x + 20},${y + 14} ${x + 34},${y + 24} ${x + 48},${y + 10} ${x + 62},${y + 16}"/><rect class="fill" x="${x + 17}" y="${y + 11}" width="6" height="6"/><rect class="fill" x="${x + 45}" y="${y + 7}" width="6" height="6"/>`;
+  return `<g class="screen"><rect x="${x}" y="${y}" width="68" height="42"/>${inner}<path d="M${x + 34},${y + 42} V${y + 50} M${x + 24},${y + 50} H${x + 44}"/></g>`;
 }
 function bundle(x1, y1, x2, y2, n, s1, s2) {
   let s = '';
@@ -36,90 +40,126 @@ function bundle(x1, y1, x2, y2, n, s1, s2) {
   }
   return `<g class="wire">${s}</g>`;
 }
-const cube = (x, y, s = 11) => `<g class="cube"><path class="top" d="M${x - s},${y - s * .5} L${x},${y - s} L${x + s},${y - s * .5} L${x},${y}Z"/><path class="side" d="M${x - s},${y - s * .5} L${x},${y} L${x},${y + s} L${x - s},${y + s * .5}Z"/><path class="side" d="M${x},${y} L${x + s},${y - s * .5} L${x + s},${y + s * .5} L${x},${y + s}Z"/></g>`;
-const cyl = (x, y) => `<g class="cyl"><path d="M${x - 11},${y - 8} V${y + 6} A11 4 0 0 0 ${x + 11},${y + 6} V${y - 8}"/><ellipse class="fill" cx="${x}" cy="${y - 8}" rx="11" ry="4"/><path d="M${x - 11},${y - 1} A11 4 0 0 0 ${x + 11},${y - 1}"/></g>`;
-// raw-text "document stack" icon for the lake
-const docs = (x, y) => `<g class="cyl">${[6, 3, 0].map(d => `<path d="M${x - 9 + d},${y - 16 - d} h14 l4,4 v18 h-18z"/>`).join('')}<path class="ln2" d="M${x - 5},${y - 8} h10 M${x - 5},${y - 4} h10 M${x - 5},${y} h7"/></g>`;
-// a small standing person
-const person = (x, y) => `<g class="person"><ellipse class="pad" cx="${x}" cy="${y + 2}" rx="20" ry="8"/>
-  <path d="M${x - 9},${y} L${x - 7},${y - 22} Q${x},${y - 28} ${x + 7},${y - 22} L${x + 9},${y}"/>
-  <path d="M${x - 7},${y - 20} L${x - 13},${y - 8} M${x + 7},${y - 20} L${x + 12},${y - 10}"/>
-  <circle cx="${x}" cy="${y - 34}" r="7"/></g>`;
+const plates = (x, y) => `<g class="cube">${[8, 0, -8].map(d => `<path class="top" d="M${x - 12},${y + d} L${x},${y + d - 6} L${x + 12},${y + d} L${x},${y + d + 6}Z"/>`).join('')}</g>`;
+const docs = (x, y) => `<g class="cube">${[6, 3, 0].map(d => `<path class="top" d="M${x - 9 + d},${y - 12 - d} h14 l4,4 v18 h-18z"/>`).join('')}<path class="ln2" d="M${x - 5},${y - 4} h10 M${x - 5},${y} h10 M${x - 5},${y + 4} h7"/></g>`;
+const drawPerson = (x, y) => `<g class="person">
+  <path class="base" d="M${x - 22},${y} L${x},${y - 10} L${x + 22},${y} L${x},${y + 10}Z"/>
+  <path d="M${x - 6},${y} L${x - 6},${y - 20} M${x + 6},${y} L${x + 6},${y - 20}"/>
+  <path d="M${x - 11},${y - 20} L${x - 11},${y - 44} L${x - 6},${y - 50} L${x + 6},${y - 50} L${x + 11},${y - 44} L${x + 11},${y - 20}Z"/>
+  <path d="M${x - 11},${y - 42} L${x - 18},${y - 26} M${x + 11},${y - 42} L${x + 18},${y - 26}"/>
+  <rect class="head" x="${x - 8}" y="${y - 68}" width="16" height="16"/></g>`;
+
+// ---------- geometry helpers for the layout check ----------
+const inDiamond = (S, x, y, m = 0.95) => Math.abs(x - S.cx) / S.w + Math.abs(y - S.cy) / S.h <= m;
+const segHitsRect = (x1, y1, x2, y2, r, pad = 3) => {           // Liang–Barsky clip
+  const [minX, minY, maxX, maxY] = [r.x0 - pad, r.y0 - pad, r.x1 + pad, r.y1 + pad];
+  let t0 = 0, t1 = 1; const dx = x2 - x1, dy = y2 - y1;
+  for (const [p, q] of [[-dx, x1 - minX], [dx, maxX - x1], [-dy, y1 - minY], [dy, maxY - y1]]) {
+    if (p === 0) { if (q < 0) return false; continue; }
+    const t = q / p; if (p < 0) { if (t > t1) return false; if (t > t0) t0 = t; } else { if (t < t0) return false; if (t < t1) t1 = t; }
+  }
+  return t1 - t0 > 0.001;
+};
+const segsCross = (a, b) => {
+  const o = (p, q, r) => Math.sign((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]));
+  const [p1, p2, p3, p4] = [[a[0], a[1]], [a[2], a[3]], [b[0], b[1]], [b[2], b[3]]];
+  const share = [p1, p2].some(p => [p3, p4].some(q => Math.hypot(p[0] - q[0], p[1] - q[1]) < 2));
+  return !share && o(p1, p2, p3) * o(p1, p2, p4) < 0 && o(p3, p4, p1) * o(p3, p4, p2) < 0;
+};
+const exitPt = (b, tx, ty) => {   // where the line from a box centre towards (tx,ty) leaves the box
+  const dx = tx - b.x, dy = ty - b.y, sx = dx ? (b.w / 2) / Math.abs(dx) : Infinity, sy = dy ? (b.h / 2) / Math.abs(dy) : Infinity, s = Math.min(sx, sy);
+  return [f(b.x + dx * s), f(b.y + dy * s)];
+};
 
 // ---------- layout ----------
 const TY = 150, TW = 135, TH = 55;
 const M = { cx: 500, cy: 400, w: 400, h: 150 };
 const BY = 700, BW = 165, BH = 60;
-const top = [
-  { cx: 170, label: 'Reports', href: '#research', screens: [['doc', -70, -62], ['chartdoc', 2, -54]] },
-  { cx: 500, label: 'Tabular output', href: '#experience', screens: [['table', -70, -62], ['table', 2, -54]] },
-  { cx: 830, label: 'Visualizations', href: 'visualizations.html', screens: [['map', -70, -62], ['line', 2, -54]] },
-];
-const bot = [
-  { cx: 290, label: 'Data lake', sub: 'Raw, high-frequency text', icon: docs, items: ['Filings', 'Transcripts', 'News'] },
-  { cx: 710, label: 'Data warehouse', sub: 'Traditional datasets', icon: cyl, items: ['Market data', 'Panels', 'Surveys'] },
-];
+const top = {
+  reports: { cx: 170, label: 'Reports', href: '#research', screens: [['doc', -70, -62], ['chartdoc', 2, -54]] },
+  tables:  { cx: 500, label: 'Tabular output', href: '#experience', screens: [['table', -70, -62], ['table', 2, -54]] },
+  viz:     { cx: 830, label: 'Visualizations', href: 'visualizations.html', screens: [['map', -70, -62], ['line', 2, -54]] },
+};
+const bot = {
+  lake:      { cx: 290, label: 'Data lake', sub: 'Raw, high-frequency text', icon: docs, items: ['Filings', 'Transcripts', 'News'] },
+  warehouse: { cx: 710, label: 'Data warehouse', sub: 'Traditional datasets', icon: plates, items: ['Market data', 'Panels', 'Surveys'] },
+};
+const N = {
+  extract:  { x: 330, y: 410, name: 'Extraction agent' },
+  ontology: { x: 645, y: 430, name: 'Ontology agent' },
+  pipe:     { x: 500, y: 470, name: 'Data pipeline', main: true },
+  rag:      { x: 378, y: 345, name: 'Agentic RAG', hi: true },
+  econ:     { x: 492, y: 312, name: 'Economist', hi: true },
+  plot:     { x: 612, y: 352, name: 'Plotting agent', hi: true },
+};
+for (const n of Object.values(N)) { n.w = f(tagW(n.name) + 22); n.h = 24; n.x0 = n.x - n.w / 2; n.x1 = n.x + n.w / 2; n.y0 = n.y - n.h / 2; n.y1 = n.y + n.h / 2; }
+const HU = { x: 740, y: 405 };
+const flows = [['extract', 'pipe'], ['ontology', 'pipe'], ['pipe', 'rag'], ['pipe', 'econ'], ['pipe', 'plot']];
+const ins = [['lake', 'extract'], ['warehouse', 'ontology']];
+const outs = [['rag', 'reports'], ['econ', 'tables'], ['plot', 'viz']];
+
 const mTop = x => x <= M.cx ? M.cy - (x - (M.cx - M.w)) * M.h / M.w : M.cy - ((M.cx + M.w) - x) * M.h / M.w;
 const mBot = x => x <= M.cx ? M.cy + (x - (M.cx - M.w)) * M.h / M.w + T : M.cy + ((M.cx + M.w) - x) * M.h / M.w + T;
 
+// ---------- compute every line, then check ----------
+const segs = [];
+for (const [a, b] of flows) { const A = N[a], B = N[b]; segs.push({ cls: 'flow', a: [...exitPt(A, B.x, B.y), ...exitPt(B, A.x, A.y)], ends: [a, b] }); }
+for (const [s, n] of ins) { const B = N[n], sx = bot[s].cx + (s === 'lake' ? 30 : -30), sy = BY - BH + 10; segs.push({ cls: 'feed', a: [sx, sy, ...exitPt(B, sx, sy)], ends: [n, s] }); }
+for (const [n, t] of outs) { const A = N[n], tx = top[t].cx, ty = TY + TH + T; segs.push({ cls: 'feed', a: [...exitPt(A, tx, ty), tx, ty], ends: [n, t] }); }
+
+for (const n of Object.values(N)) for (const [cx, cy] of [[n.x0, n.y0], [n.x1, n.y0], [n.x0, n.y1], [n.x1, n.y1]]) if (!inDiamond(M, cx, cy)) problems.push(`box "${n.name}" leaves the platform at ${f(cx)},${f(cy)}`);
+const keys = Object.keys(N);
+for (let i = 0; i < keys.length; i++) for (let j = i + 1; j < keys.length; j++) { const a = N[keys[i]], b = N[keys[j]]; if (a.x0 < b.x1 + 6 && b.x0 < a.x1 + 6 && a.y0 < b.y1 + 6 && b.y0 < a.y1 + 6) problems.push(`boxes "${a.name}" and "${b.name}" touch`); }
+const personBox = { x0: HU.x - 22, x1: HU.x + 22, y0: HU.y - 68, y1: HU.y + 10, name: 'Gordon' };
+const cards = [{ x0: 6, y0: 478, x1: 215, y1: 583, name: 'left card' }, { x0: 800, y0: 452, x1: 997, y1: 572, name: 'right card' }];
+for (const s of segs) for (const [k, n] of [...Object.entries(N), ['person', personBox], ...cards.map(c => [c.name, c])]) if (!s.ends.includes(k) && segHitsRect(...s.a, n)) problems.push(`line ${s.ends.join('→')} crosses "${n.name}"`);
+for (let i = 0; i < segs.length; i++) for (let j = i + 1; j < segs.length; j++) if (segsCross(segs[i].a, segs[j].a)) problems.push(`lines ${segs[i].ends.join('→')} and ${segs[j].ends.join('→')} cross`);
+for (const s of Object.values(bot)) s.items.forEach((it, i) => { const x = s.cx - 72 + i * 72, w = tagW(it); for (const [cx, cy] of [[x - w / 2, BY - 9], [x + w / 2, BY - 9], [x - w / 2, BY + 9], [x + w / 2, BY + 9]]) if (!inDiamond({ cx: s.cx, cy: BY, w: BW, h: BH }, cx, cy)) problems.push(`tag "${it}" leaves its platform`); });
+if (problems.length) { console.error('Layout problems:\n - ' + problems.join('\n - ')); process.exit(1); }
+
+// ---------- draw ----------
 out.push(`<svg class="dgm" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="dgm-t">
-<title id="dgm-t">How I work: a data lake of raw, high-frequency text and a data warehouse of traditional datasets feed one data pipeline. The pipeline feeds an agentic RAG and a set of agents, overseen by a person who brings financial, econometric and game-theory judgment. Out of the top come reports, tables and visualizations. Each layer is a link.</title>
+<title id="dgm-t">How I work: a data lake of raw, high-frequency text feeds an extraction agent, and a data warehouse of traditional datasets feeds an ontology agent. Both feed one data pipeline, which feeds an agentic RAG, an Economist agent and a plotting agent. These produce reports, tables and visualizations. Gordon, the AI engineer, builds and runs the whole system. Each layer is a link.</title>
 <defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5"/></pattern>
-<marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8z"/></marker></defs>`);
+<marker id="arr" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8z"/></marker></defs>`);
 
-// wires: bottom -> middle, middle -> top
-for (const s of top) { const tx = s.cx < 500 ? s.cx + 150 : s.cx > 500 ? s.cx - 150 : 500; out.push(bundle(s.cx, TY + TH + T, tx, f(mTop(tx)) + 4, 7, 90, 120)); }
-for (const s of bot) { const sx = s.cx < 500 ? 340 : 660; out.push(bundle(sx, f(mBot(sx)), s.cx, BY - BH + 6, 7, 120, 90)); }
+for (const s of Object.values(top)) { const tx = s.cx < 500 ? s.cx + 150 : s.cx > 500 ? s.cx - 150 : 500; out.push(bundle(s.cx, TY + TH + T, tx, f(mTop(tx)) + 4, 5, 80, 110)); }
+for (const s of Object.values(bot)) { const sx = s.cx < 500 ? 340 : 660; out.push(bundle(sx, f(mBot(sx)), s.cx, BY - BH + 6, 5, 110, 80)); }
 
-// ---- middle: the agentic layer ----
-out.push(`<a href="#experience" class="layer" aria-label="Agentic layer: jump to experience">${slab(M)}`);
-const N = {
-  extract:  { x: 268, y: 402, name: 'Extraction agent', icon: cube },
-  pipe:     { x: 390, y: 450, name: 'Data pipeline', icon: cyl },
-  rag:      { x: 470, y: 322, name: 'Agentic RAG', icon: cyl, hi: true },
-  analysis: { x: 585, y: 440, name: 'Analysis agent', icon: cube, hi: true },
-  plot:     { x: 445, y: 512, name: 'Plotting agent', icon: cube },
-  qa:       { x: 330, y: 352, name: 'Ontology agent', icon: cube },
-};
-const flows = [['extract', 'pipe'], ['pipe', 'rag'], ['pipe', 'analysis'], ['pipe', 'plot'], ['qa', 'rag'], ['extract', 'qa']];
-const shorten = (a, b, k = 24) => { const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy); return [a.x + dx / d * k, a.y + dy / d * k, b.x - dx / d * k, b.y - dy / d * k].map(f); };
-out.push('<g class="flow">' + flows.map(([a, b]) => { const [x1, y1, x2, y2] = shorten(N[a], N[b]); return `<path d="M${x1},${y1} L${x2},${y2}" marker-end="url(#arr)"/>`; }).join('') + '</g>');
-const HU = { x: 690, y: 372 };
-out.push('<g class="over">' + ['rag', 'analysis'].map(k => { const [x1, y1, x2, y2] = shorten(HU, N[k], 26); return `<path d="M${x1},${y1 - 14} L${x2},${y2}"/>`; }).join('') + '</g>');
+out.push(`<a href="#experience" class="layer" aria-label="Agentic layer: jump to experience">${slab(M)}</a>`);
+const line = s => `<path d="M${s.a[0]},${s.a[1]} L${s.a[2]},${s.a[3]}" marker-end="url(#arr)"/>`;
+out.push('<g class="feeds">' + segs.filter(s => s.cls === 'feed').map(line).join('') + '</g>');
+out.push('<g class="flow">' + segs.filter(s => s.cls === 'flow').map(line).join('') + '</g>');
 for (const n of Object.values(N)) {
-  out.push(`<ellipse class="pad" cx="${n.x}" cy="${n.y + 4}" rx="28" ry="11"/>${n.icon(n.x, n.y - 5)}${pill(n.x + pillW(n.name) / 2 + 30, n.y + 2, n.name, n.hi ? 'hi' : '')}`);
+  out.push(`<g class="node${n.hi ? ' hi' : ''}${n.main ? ' main' : ''}"><rect class="shd" x="${f(n.x0 + 3)}" y="${f(n.y0 + 3)}" width="${n.w}" height="${n.h}"/><rect x="${f(n.x0)}" y="${f(n.y0)}" width="${n.w}" height="${n.h}"/><rect class="ic" x="${f(n.x0 + 7)}" y="${f(n.y - 4)}" width="8" height="8"/><text x="${f(n.x0 + 22)}" y="${f(n.y + 4)}">${n.name}</text></g>`);
 }
-out.push(person(HU.x, HU.y));
-out.push(`<text class="cap" x="${M.cx}" y="${M.cy + M.h + T + 34}">Agentic layer</text></a>`);
+out.push(drawPerson(HU.x, HU.y));
+out.push(`<text class="cap" x="${M.cx}" y="${M.cy + M.h + T + 34}">Agentic layer</text>`);
 
-// ---- top: outputs ----
-for (const s of top) {
+for (const s of Object.values(top)) {
   out.push(`<a href="${s.href}" class="layer" aria-label="${s.label}">${slab({ cx: s.cx, cy: TY, w: TW, h: TH })}`);
   for (const [k, dx, dy] of s.screens) out.push(screen(s.cx + dx, TY + dy, k));
   out.push(`<text class="cap" x="${s.cx}" y="${TY - TH - 28}">${s.label}</text></a>`);
 }
-
-// ---- bottom: sources ----
-for (const s of bot) {
+for (const s of Object.values(bot)) {
   out.push(`<a href="#skills" class="layer" aria-label="${s.label}: ${s.sub}">${slab({ cx: s.cx, cy: BY, w: BW, h: BH })}`);
-  s.items.forEach((it, i) => { const x = s.cx - 95 + i * 95, y = BY - 4; out.push(s.icon(x, y - 14)); out.push(pill(x, y + 16, it, 'sm')); });
+  s.items.forEach((it, i) => { const x = s.cx - 72 + i * 72; out.push(s.icon(x, BY - 26)); out.push(tag(x, BY, it, 'sm')); });
   out.push(`<text class="cap" x="${s.cx}" y="${BY + BH + T + 30}">${s.label}</text><text class="sub" x="${s.cx}" y="${BY + BH + T + 50}">${s.sub}</text></a>`);
 }
 
-// ---- callout cards ----
-const card = (x, y, w, rows, leader) => {
-  let s = `<g class="card"><path class="leader" d="${leader}"/><rect x="${x}" y="${y}" width="${w}" height="${28 + rows.length * 17}" rx="4"/>`;
-  rows.forEach(([k, v, hi], i) => { const yy = y + 20 + i * 17 + (i ? 6 : 0); s += `<text class="k" x="${x + 12}" y="${yy}">${k}</text><text class="v${hi ? ' hi' : ''}" x="${x + w - 12}" y="${yy}">${v}</text>`; if (i === 0) s += `<line x1="${x + 12}" y1="${yy + 7}" x2="${x + w - 12}" y2="${yy + 7}"/>`; });
+const card = (x, y, w, title, rows, leader) => {
+  const h = 34 + rows.length * 17;
+  let s = `<g class="card"><path class="leader" d="${leader}"/><rect class="shd" x="${x + 3}" y="${y + 3}" width="${w}" height="${h}"/><rect x="${x}" y="${y}" width="${w}" height="${h}"/>`;
+  s += `<rect class="hd" x="${x}" y="${y}" width="${w}" height="22"/><text class="ttl" x="${x + 10}" y="${y + 15}">${title}</text>`;
+  rows.forEach(([k, v, hi], i) => { const yy = y + 40 + i * 17; s += `<text class="k" x="${x + 10}" y="${yy}">${k}</text><text class="v${hi ? ' hi' : ''}" x="${x + w - 10}" y="${yy}">${v}</text>`; });
   return s + '</g>';
 };
-out.push(card(6, 248, 204, [['System', 'G. Elnagar'], ['Inputs', 'Lake + warehouse'], ['Fused into', 'One pipeline', true], ['Checked by', 'A human']], 'M150,330 L238,392'));
-out.push(card(812, 456, 180, [['Oversight', 'Human'], ['Financial', 'insight', true], ['Econometric', 'insight', true], ['Game theory', 'insight', true]], 'M840,456 L712,360'));
-
+out.push(card(6, 478, 206, 'One system', [['Lake', 'Unstructured text'], ['Warehouse', 'Structured data'], ['Fused into', 'One pipeline', true], ['Output', 'Reports · tables · charts']], 'M110,478 L130,420'));
+out.push(card(800, 452, 194, 'Gordon · AI engineer', [['Builds', 'every agent', true], ['Keeps', 'the pipeline running', true], ['Brings', 'financial insight'], ['', 'econometrics'], ['', 'game theory']], `M846,452 L${HU.x + 16},${HU.y - 30}`));
 out.push('</svg>');
 
 const p = new URL('../index.html', import.meta.url);
 const html = readFileSync(p, 'utf8');
-const next = html.replace(/<!-- diagram:start -->[\s\S]*?<!-- diagram:end -->/, () => `<!-- diagram:start -->\n${out.join('\n')}\n<!-- diagram:end -->`);
 if (!/<!-- diagram:start -->/.test(html)) throw new Error('diagram markers not found in index.html');
-writeFileSync(p, next);
-console.log('diagram written');
+writeFileSync(p, html.replace(/<!-- diagram:start -->[\s\S]*?<!-- diagram:end -->/, () => `<!-- diagram:start -->\n${out.join('\n')}\n<!-- diagram:end -->`));
+console.log('diagram written, layout check passed');
