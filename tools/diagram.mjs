@@ -8,7 +8,7 @@
 // crosses a box it does not connect, two lines cross, or two boxes touch.
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const W = 1000, H = 830, T = 14;
+const W = 1000, OFF = 128, H = 830 + OFF, T = 14;   // OFF: room at the top for the overseeing economist
 const f = n => Math.round(n * 10) / 10;
 const out = [], problems = [];
 const CH = 6.7;
@@ -124,9 +124,10 @@ if (problems.length) { console.error('Layout problems:\n - ' + problems.join('\n
 
 // ---------- draw ----------
 out.push(`<svg class="dgm" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="dgm-t">
-<title id="dgm-t">How I work: a data lake of raw, high-frequency text feeds an extraction agent, and a data warehouse of traditional datasets feeds an ontology agent. Both feed one data pipeline, which feeds an agentic RAG, an Economist agent and a plotting agent. These produce reports, tables and visualizations. Gordon, the AI engineer, builds and runs the whole system. Each layer is a link.</title>
+<title id="dgm-t">How I work: a data lake of raw, high-frequency text feeds an extraction agent, and a data warehouse of traditional datasets feeds an ontology agent. Both feed one data pipeline, which feeds an agentic RAG, an Economist agent and a plotting agent. These produce reports, tables and visualizations. Gordon, the AI engineer, builds and runs the whole system, and a human economist oversees the analysis from the top. Each layer is a link.</title>
 <defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5"/></pattern>
-<marker id="arr" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8z"/></marker></defs>`);
+<marker id="arr" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8z"/></marker></defs>
+<g transform="translate(0,${OFF})">`);
 
 
 for (const s of Object.values(top)) { const tx = s.cx < 500 ? s.cx + 150 : s.cx > 500 ? s.cx - 150 : 500; out.push(bundle(s.cx, TY + TH + T, tx, f(mTop(tx)) + 4, 7, 90, 120)); }
@@ -162,6 +163,23 @@ const card = (x, y, w, title, rows, leader) => {
 };
 out.push(card(6, 478, 206, 'One system', [['Lake', 'Unstructured text'], ['Warehouse', 'Structured data'], ['Fused into', 'One pipeline', true], ['Output', 'Reports · tables · charts']], 'M110,478 L130,420'));
 out.push(card(800, 452, 194, 'Gordon · AI engineer', [['Builds', 'every agent', true], ['Keeps', 'the pipeline running', true], ['Brings', 'financial insight'], ['', 'econometrics'], ['', 'game theory']], `M846,452 L${HU.x + 16},${HU.y - 30}`));
+out.push('</g>');
+
+// ---- the human economist overseeing the outputs, with gray swirling washes down to each output ----
+{
+  const ex = 500, ey = 96, ty = OFF + TY - TH - 46;          // feet of the figure; just above the output captions
+  let w = '';
+  for (const s of Object.values(top)) for (const k of [-1, 0, 1]) {
+    const tx = s.cx + k * 10, dx = tx - ex, sw = dx === 0 ? 34 : Math.sign(dx) * 30;
+    w += `<path d="M${ex + k * 6},${ey + 8} C${f(ex + k * 6 - sw)},${ey + 40} ${f(tx + dx * 0.25 + sw)},${ty - 34} ${tx},${ty}"/>`;
+  }
+  out.push(`<g class="wire swirl">${w}</g>`);
+  out.push(drawPerson(ex, ey));
+  // light bulb: the idea / the analysis
+  const bx = ex + 34, by = ey - 66;
+  out.push(`<g class="bulb"><path class="glass" d="M${bx - 9},${by} A9 9 0 1 1 ${bx + 9},${by} C${bx + 9},${by + 6} ${bx + 4},${by + 8} ${bx + 4},${by + 13} H${bx - 4} C${bx - 4},${by + 8} ${bx - 9},${by + 6} ${bx - 9},${by}Z"/><rect class="base" x="${bx - 4.5}" y="${by + 14}" width="9" height="6"/><path class="rays" d="M${bx},${by - 15} V${by - 21} M${bx + 13},${by - 9} L${bx + 18},${by - 13} M${bx - 13},${by - 9} L${bx - 18},${by - 13} M${bx + 16},${by + 2} H${bx + 22} M${bx - 16},${by + 2} H${bx - 22}"/></g>`);
+  out.push(`<text class="cap" x="${ex - 40}" y="${ey - 30}" text-anchor="end" style="text-anchor:end">Economist</text><text class="sub" x="${ex - 40}" y="${ey - 12}" style="text-anchor:end">Human oversight of the analysis</text>`);
+}
 out.push('</svg>');
 
 const p = new URL('../index.html', import.meta.url);
