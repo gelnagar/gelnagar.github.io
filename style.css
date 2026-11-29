@@ -121,3 +121,14 @@ footer { border-top: 1px solid var(--ink); padding: 14px 20px; display: flex; ju
 .btn:first-child { background: var(--acc-soft); border-color: var(--acc); color: var(--acc-ink); }
 .btn:hover { border-color: var(--acc); color: var(--acc-ink); }
 .two { row-gap: 14px; }
+
+/* diagram v2: flows, oversight, person, sub-captions */
+.dgm .flow path { fill: none; stroke: var(--acc); stroke-width: 1.4; }
+.dgm marker path { fill: var(--acc); }
+.dgm .over path { fill: none; stroke: var(--ink); stroke-width: 1; stroke-dasharray: 2 3; }
+.dgm .person path, .dgm .person circle { fill: var(--card); stroke: var(--ink); stroke-width: 1.3; stroke-linejoin: round; stroke-linecap: round; }
+.dgm .person circle { fill: var(--acc-soft); stroke: var(--acc); }
+.dgm .ln2 { fill: none; stroke: var(--ink-2); stroke-width: 1; }
+.dgm .pill.hi rect { fill: var(--acc); }
+.dgm .pill.hi text { fill: #fff; }
+.dgm .sub { font: 12px var(--sans); fill: var(--dim); text-anchor: middle; }
