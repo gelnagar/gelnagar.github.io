@@ -174,3 +174,37 @@ footer { border-top: 1.5px solid var(--ink); background: var(--card); padding: 1
 .dgm [data-tip] { cursor: default; }
 .dgm [data-tip]:hover > path:not(.hitp), .dgm .wire[data-tip]:hover > path { stroke: var(--acc); }
 .dtip { position: fixed; z-index: 50; max-width: 270px; padding: 7px 10px; background: var(--card); color: var(--ink); border: 1.5px solid var(--ink); box-shadow: var(--sh); font: 12.5px/1.4 var(--sans); pointer-events: none; display: none; }
+
+/* The Dispatch: newspaper layout, importance by size */
+.np { padding-top: 26px; }
+.mast { text-align: center; border-bottom: 4px double var(--ink); margin-bottom: 22px; }
+.mast-top, .mast-bot { display: flex; justify-content: space-between; gap: 12px; font: 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); padding: 8px 0; }
+.mast-top { border-bottom: 1.5px solid var(--ink); }
+.mast-bot { border-top: 1.5px solid var(--ink); }
+.mast h1 { margin: 0; padding: 10px 0 12px; font: 800 clamp(44px, 9vw, 104px)/.95 var(--sans); letter-spacing: -.035em; }
+.np-grid { display: grid; grid-template-columns: 1.75fr 1fr; gap: 0; }
+.np-grid > .lead { padding-right: 26px; border-right: 1.5px solid var(--ink); }
+.np-grid > .side { padding-left: 26px; display: grid; align-content: start; }
+.np .kicker { margin: 0 0 8px; font: 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--acc); }
+.np h2, .np h3, .np h4 { margin: 0 0 10px; font-family: var(--sans); color: var(--ink); }
+.np h2 { font-size: clamp(32px, 4.4vw, 54px); line-height: 1; font-weight: 800; letter-spacing: -.03em; }
+.np h3 { font-size: 25px; line-height: 1.08; font-weight: 750; letter-spacing: -.02em; }
+.np h4 { font-size: 18px; line-height: 1.15; font-weight: 700; letter-spacing: -.01em; }
+.np h2 a, .np h3 a { color: inherit; text-decoration: none; }
+.np h2 a:hover, .np h3 a:hover { color: var(--acc); }
+.np .deck { font-size: 18px; line-height: 1.5; color: var(--ink-2); margin: 0 0 16px; max-width: 62ch; }
+.np p { margin: 0 0 10px; color: var(--ink-2); }
+.np-img { display: block; margin: 0 0 10px; }
+.np-img img { display: block; width: 100%; height: auto; }
+.lead .np-img img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.side .np-img img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; }
+.np .byline { font: 11px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+.np .byline a { color: var(--acc); }
+.side .second { padding-bottom: 18px; border-bottom: 1.5px solid var(--ink); margin-bottom: 18px; }
+.side .brief p:not(.kicker):not(.byline) { font-size: 14px; }
+@media (max-width: 900px) {
+  .np-grid { grid-template-columns: 1fr; }
+  .np-grid > .lead { padding-right: 0; border-right: 0; border-bottom: 1.5px solid var(--ink); padding-bottom: 18px; margin-bottom: 18px; }
+  .np-grid > .side { padding-left: 0; }
+  .mast-top span:nth-child(2), .mast-bot span:nth-child(2) { display: none; }
+}
