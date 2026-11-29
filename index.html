@@ -226,6 +226,7 @@
     const w = t.offsetWidth, h = t.offsetHeight;
     let x = e.clientX + 14, y = e.clientY + 16;
     if (x + w > innerWidth - 8) x = e.clientX - w - 14;
+    x = Math.max(8, Math.min(x, innerWidth - w - 8));
     if (y + h > innerHeight - 8) y = e.clientY - h - 14;
     t.style.left = x + 'px'; t.style.top = y + 'px';
   };

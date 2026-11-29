@@ -44,7 +44,7 @@ main { max-width: 1120px; margin: 0 auto; padding: 0 20px 64px; }
 body { font-feature-settings: "cv11", "ss01"; }
 .portrait { margin: 0; }
 .portrait img { display: block; width: 100%; height: auto; }
-.cue { display: block; width: max-content; margin: 6px auto 8px; padding: 8px 14px; font: 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink); text-decoration: none; border: 1.5px solid var(--ink); background: var(--card); box-shadow: var(--sh); }
+.cue { display: block; width: max-content; max-width: calc(100% - 8px); box-sizing: border-box; text-align: center; line-height: 1.4; margin: 6px auto 8px; padding: 8px 14px; font: 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink); text-decoration: none; border: 1.5px solid var(--ink); background: var(--card); box-shadow: var(--sh); }
 .cue:hover { background: var(--acc-soft); }
 .how .lede { color: var(--ink-2); margin: 0 0 14px; max-width: 760px; }
 .hero h1 { font-size: 40px; line-height: 1.05; margin: 0 0 10px; font-weight: 700; letter-spacing: -.015em; }
