@@ -1,0 +1,28 @@
+name: Refresh thumbnails
+
+# Daily, on demand, or when a project repo pings this one
+# (from libya-project / nmac: `gh api repos/gelnagar/gelnagar.github.io/dispatches -f event_type=project-updated`).
+on:
+  schedule: [{ cron: '0 9 * * *' }]
+  workflow_dispatch:
+  repository_dispatch:
+    types: [project-updated]
+
+permissions:
+  contents: write
+
+jobs:
+  thumbs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm i --no-save playwright && npx playwright install --with-deps chromium
+      - run: node tools/thumbs.mjs
+      - name: Commit if the pictures changed
+        run: |
+          git add img/
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
+          git -c user.name="thumbnail-bot" -c user.email="actions@users.noreply.github.com" commit -m "Refresh visualization thumbnails"
+          git push
