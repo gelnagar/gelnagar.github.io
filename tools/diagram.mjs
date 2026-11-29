@@ -92,7 +92,7 @@ const N = {
   ontology: { x: 660, y: 440, name: 'Ontology agent' },
   pipe:     { x: 500, y: 470, name: 'Data pipeline', main: true },
   rag:      { x: 378, y: 345, name: 'Agentic RAG', hi: true },
-  econ:     { x: 492, y: 312, name: 'Economist', hi: true },
+  econ:     { x: 502, y: 304, name: 'Economist AI', hi: true },
   plot:     { x: 624, y: 358, name: 'Plotting agent', hi: true },
 };
 for (const n of Object.values(N)) { n.w = f(tagW(n.name) + 22); n.h = 24; n.x0 = n.x - n.w / 2; n.x1 = n.x + n.w / 2; n.y0 = n.y - n.h / 2; n.y1 = n.y + n.h / 2;
@@ -124,7 +124,7 @@ if (problems.length) { console.error('Layout problems:\n - ' + problems.join('\n
 
 // ---------- draw ----------
 out.push(`<svg class="dgm" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="dgm-t">
-<title id="dgm-t">How I work: a data lake of raw, high-frequency text feeds an extraction agent, and a data warehouse of traditional datasets feeds an ontology agent. Both feed one data pipeline, which feeds an agentic RAG, an Economist agent and a plotting agent. These produce reports, tables and visualizations. Gordon, the AI engineer, builds and runs the whole system, and a human economist oversees the analysis from the top. Each layer is a link.</title>
+<title id="dgm-t">How I work: a data lake of raw, high-frequency text feeds an extraction agent, and a data warehouse of traditional datasets feeds an ontology agent. Both feed one data pipeline, which feeds an agentic RAG, an Economist AI agent that makes the calls an economist would and feeds them up, and a plotting agent. These produce reports, tables and visualizations. Gordon, the AI engineer, builds and runs the whole system, and a human economist oversees the analysis from the top. Each layer is a link.</title>
 <defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5"/></pattern>
 <marker id="arr" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8z"/></marker></defs>
 <g transform="translate(0,${OFF})">`);
