@@ -265,3 +265,14 @@ a.inl { color: var(--acc); text-decoration: underline; text-underline-offset: 3p
   .bar a { font-size: 11px; padding: 0 9px; letter-spacing: .03em; }
   .bar a.resbox { padding: 0 10px; }
 }
+
+/* education with photo */
+.edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+.edu-grid .box + .box { margin-top: 0; }
+.edu-grid figure { margin: 0; }
+.edu-grid img { display: block; width: 100%; height: auto; border-bottom: 1.5px solid var(--ink); }
+.edu-grid figcaption { font: 11px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); padding: 10px 12px; }
+@media (max-width: 900px) { .edu-grid { grid-template-columns: 1fr; } }
+.edu-grid .credit { display: block; margin-top: 4px; font-size: 10px; text-transform: none; letter-spacing: .02em; }
+.edu-grid .credit a { color: inherit; }
+.edu-grid { margin-bottom: 26px; }
