@@ -125,8 +125,7 @@ for (const s of Object.values(bot)) s.items.forEach((it, i) => { const x = s.cx 
 if (problems.length) { console.error('Layout problems:\n - ' + problems.join('\n - ')); process.exit(1); }
 
 // ---------- draw ----------
-out.push(`<svg class="dgm" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="dgm-t">
-<title id="dgm-t">How I work: a data lake of raw, high-frequency text feeds an extraction agent, and a data warehouse of traditional datasets feeds an ontology agent. Both feed one data pipeline, which feeds an agentic RAG, an Economist AI agent that makes the calls an economist would and feeds them up, and a plotting agent. These produce reports, tables and visualizations. Gordon, the AI engineer, builds and runs the whole system, and a human economist oversees the analysis from the top. Each layer is a link.</title>
+out.push(`<svg class="dgm" viewBox="0 0 ${W} ${H}" role="img" aria-label="A data lake of raw, high-frequency text feeds an extraction agent, and a data warehouse of traditional datasets feeds an ontology agent. Both feed one data pipeline, which feeds an agentic RAG, an Economist AI agent that makes the calls an economist would and feeds them up, and a plotting agent. These produce reports, tables and visualizations. Gordon, the AI engineer, builds and runs the whole system, and a human economist oversees the analysis from the top. Each layer is a link.">
 <defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5"/></pattern>
 <marker id="arr" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8z"/></marker></defs>
 <g transform="translate(0,${OFF})">`);
