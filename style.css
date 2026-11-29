@@ -55,6 +55,8 @@ main { max-width: 1120px; margin: 0 auto; padding: 0 20px 64px; }
 .dgm .node.hi rect.ic { fill: #fff; stroke: #fff; }
 .dgm .node.main rect:not(.shd):not(.ic) { fill: var(--ink); }
 .dgm .node.main text { fill: #fff; }
+.dgm .ped path { fill: var(--card); stroke: var(--ink); stroke-width: 1.3; stroke-linejoin: miter; }
+.dgm .ped .rim { fill: none; stroke-width: 1; }
 .dgm .tag rect { fill: var(--card); stroke: var(--ink); stroke-width: 1.1; }
 .dgm .tag text { font: 600 11px var(--sans); fill: var(--ink); text-anchor: middle; }
 .dgm .screen rect, .dgm .screen path { fill: var(--card); stroke: var(--ink); stroke-width: 1.1; }

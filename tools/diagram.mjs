@@ -11,7 +11,8 @@ import { readFileSync, writeFileSync } from 'node:fs';
 const W = 1000, H = 830, T = 14;
 const f = n => Math.round(n * 10) / 10;
 const out = [], problems = [];
-const CH = 6.7;                                   // approx. width of one 11.5px label character
+const CH = 6.7;
+const CYL_RX = 17, CYL_RY = 5, CYL_H = 13;      // pedestal under each agent box                                   // approx. width of one 11.5px label character
 
 // ---------- shapes ----------
 function slab({ cx, cy, w, h }) {
@@ -66,6 +67,8 @@ const segsCross = (a, b) => {
   const share = [p1, p2].some(p => [p3, p4].some(q => Math.hypot(p[0] - q[0], p[1] - q[1]) < 2));
   return !share && o(p1, p2, p3) * o(p1, p2, p4) < 0 && o(p3, p4, p1) * o(p3, p4, p2) < 0;
 };
+// where a line to/from an agent attaches: the box edge, or the cylinder's base when it leaves downward
+const anchor = (n, tx, ty) => { const [x, y] = exitPt(n, tx, ty); return y >= n.y1 - 0.01 ? [n.x, f(n.y1 + CYL_H + CYL_RY)] : [x, y]; };
 const exitPt = (b, tx, ty) => {   // where the line from a box centre towards (tx,ty) leaves the box
   const dx = tx - b.x, dy = ty - b.y, sx = dx ? (b.w / 2) / Math.abs(dx) : Infinity, sy = dy ? (b.h / 2) / Math.abs(dy) : Infinity, s = Math.min(sx, sy);
   return [f(b.x + dx * s), f(b.y + dy * s)];
@@ -85,14 +88,16 @@ const bot = {
   warehouse: { cx: 710, label: 'Data warehouse', sub: 'Traditional datasets', icon: plates, items: ['Market data', 'Panels', 'Surveys'] },
 };
 const N = {
-  extract:  { x: 330, y: 410, name: 'Extraction agent' },
-  ontology: { x: 645, y: 430, name: 'Ontology agent' },
+  extract:  { x: 320, y: 418, name: 'Extraction agent' },
+  ontology: { x: 660, y: 440, name: 'Ontology agent' },
   pipe:     { x: 500, y: 470, name: 'Data pipeline', main: true },
   rag:      { x: 378, y: 345, name: 'Agentic RAG', hi: true },
   econ:     { x: 492, y: 312, name: 'Economist', hi: true },
-  plot:     { x: 612, y: 352, name: 'Plotting agent', hi: true },
+  plot:     { x: 624, y: 358, name: 'Plotting agent', hi: true },
 };
-for (const n of Object.values(N)) { n.w = f(tagW(n.name) + 22); n.h = 24; n.x0 = n.x - n.w / 2; n.x1 = n.x + n.w / 2; n.y0 = n.y - n.h / 2; n.y1 = n.y + n.h / 2; }
+for (const n of Object.values(N)) { n.w = f(tagW(n.name) + 22); n.h = 24; n.x0 = n.x - n.w / 2; n.x1 = n.x + n.w / 2; n.y0 = n.y - n.h / 2; n.y1 = n.y + n.h / 2;
+  // a short cylinder stands under every box; bb is box + cylinder, used for lines and checks
+  const cb = n.y1 + CYL_H + CYL_RY; n.bb = { x: n.x, y: (n.y0 + cb) / 2, w: n.w, h: cb - n.y0, x0: n.x0, x1: n.x1, y0: n.y0, y1: cb }; }
 const HU = { x: 740, y: 405 };
 const flows = [['extract', 'pipe'], ['ontology', 'pipe'], ['pipe', 'rag'], ['pipe', 'econ'], ['pipe', 'plot']];
 const ins = [['lake', 'extract'], ['warehouse', 'ontology']];
@@ -103,16 +108,16 @@ const mBot = x => x <= M.cx ? M.cy + (x - (M.cx - M.w)) * M.h / M.w + T : M.cy +
 
 // ---------- compute every line, then check ----------
 const segs = [];
-for (const [a, b] of flows) { const A = N[a], B = N[b]; segs.push({ cls: 'flow', a: [...exitPt(A, B.x, B.y), ...exitPt(B, A.x, A.y)], ends: [a, b] }); }
-for (const [s, n] of ins) { const B = N[n], sx = bot[s].cx + (s === 'lake' ? 30 : -30), sy = BY - BH + 10; segs.push({ cls: 'feed', a: [sx, sy, ...exitPt(B, sx, sy)], ends: [n, s] }); }
-for (const [n, t] of outs) { const A = N[n], tx = top[t].cx, ty = TY + TH + T; segs.push({ cls: 'feed', a: [...exitPt(A, tx, ty), tx, ty], ends: [n, t] }); }
+for (const [a, b] of flows) { const A = N[a], B = N[b]; segs.push({ cls: 'flow', a: [...anchor(A, B.x, B.y), ...anchor(B, A.x, A.y)], ends: [a, b] }); }
+for (const [s, n] of ins) { const B = N[n], sx = bot[s].cx + (s === 'lake' ? 30 : -30), sy = BY - BH + 10; segs.push({ cls: 'feed', a: [sx, sy, ...anchor(B, sx, sy)], ends: [n, s] }); }
+for (const [n, t] of outs) { const A = N[n], tx = top[t].cx, ty = TY + TH + T; segs.push({ cls: 'feed', a: [...anchor(A, tx, ty), tx, ty], ends: [n, t] }); }
 
-for (const n of Object.values(N)) for (const [cx, cy] of [[n.x0, n.y0], [n.x1, n.y0], [n.x0, n.y1], [n.x1, n.y1]]) if (!inDiamond(M, cx, cy)) problems.push(`box "${n.name}" leaves the platform at ${f(cx)},${f(cy)}`);
+for (const n of Object.values(N)) for (const [cx, cy] of [[n.x0, n.y0], [n.x1, n.y0], [n.x0, n.y1], [n.x1, n.y1], [n.x - CYL_RX, n.bb.y1], [n.x + CYL_RX, n.bb.y1]]) if (!inDiamond(M, cx, cy)) problems.push(`box "${n.name}" leaves the platform at ${f(cx)},${f(cy)}`);
 const keys = Object.keys(N);
-for (let i = 0; i < keys.length; i++) for (let j = i + 1; j < keys.length; j++) { const a = N[keys[i]], b = N[keys[j]]; if (a.x0 < b.x1 + 6 && b.x0 < a.x1 + 6 && a.y0 < b.y1 + 6 && b.y0 < a.y1 + 6) problems.push(`boxes "${a.name}" and "${b.name}" touch`); }
+for (let i = 0; i < keys.length; i++) for (let j = i + 1; j < keys.length; j++) { const a = N[keys[i]].bb, b = N[keys[j]].bb; a.name = N[keys[i]].name; b.name = N[keys[j]].name; if (a.x0 < b.x1 + 6 && b.x0 < a.x1 + 6 && a.y0 < b.y1 + 6 && b.y0 < a.y1 + 6) problems.push(`boxes "${a.name}" and "${b.name}" touch`); }
 const personBox = { x0: HU.x - 22, x1: HU.x + 22, y0: HU.y - 68, y1: HU.y + 10, name: 'Gordon' };
 const cards = [{ x0: 6, y0: 478, x1: 215, y1: 583, name: 'left card' }, { x0: 800, y0: 452, x1: 997, y1: 572, name: 'right card' }];
-for (const s of segs) for (const [k, n] of [...Object.entries(N), ['person', personBox], ...cards.map(c => [c.name, c])]) if (!s.ends.includes(k) && segHitsRect(...s.a, n)) problems.push(`line ${s.ends.join('→')} crosses "${n.name}"`);
+for (const s of segs) for (const [k, n] of [...Object.entries(N).map(([k, n]) => [k, { ...n.bb, name: n.name }]), ['person', personBox], ...cards.map(c => [c.name, c])]) if (!s.ends.includes(k) && segHitsRect(...s.a, n)) problems.push(`line ${s.ends.join('→')} crosses "${n.name}"`);
 for (let i = 0; i < segs.length; i++) for (let j = i + 1; j < segs.length; j++) if (segsCross(segs[i].a, segs[j].a)) problems.push(`lines ${segs[i].ends.join('→')} and ${segs[j].ends.join('→')} cross`);
 for (const s of Object.values(bot)) s.items.forEach((it, i) => { const x = s.cx - 72 + i * 72, w = tagW(it); for (const [cx, cy] of [[x - w / 2, BY - 9], [x + w / 2, BY - 9], [x - w / 2, BY + 9], [x + w / 2, BY + 9]]) if (!inDiamond({ cx: s.cx, cy: BY, w: BW, h: BH }, cx, cy)) problems.push(`tag "${it}" leaves its platform`); });
 if (problems.length) { console.error('Layout problems:\n - ' + problems.join('\n - ')); process.exit(1); }
@@ -131,6 +136,8 @@ const line = s => `<path d="M${s.a[0]},${s.a[1]} L${s.a[2]},${s.a[3]}" marker-en
 out.push('<g class="feeds">' + segs.filter(s => s.cls === 'feed').map(line).join('') + '</g>');
 out.push('<g class="flow">' + segs.filter(s => s.cls === 'flow').map(line).join('') + '</g>');
 for (const n of Object.values(N)) {
+  const cy = n.y1 + CYL_H;
+  out.push(`<g class="ped"><path d="M${n.x - CYL_RX},${n.y1 - 2} V${cy} A${CYL_RX} ${CYL_RY} 0 0 0 ${n.x + CYL_RX},${cy} V${n.y1 - 2}Z"/><path class="rim" d="M${n.x - CYL_RX},${n.y1 + 4} A${CYL_RX} ${CYL_RY} 0 0 0 ${n.x + CYL_RX},${n.y1 + 4}"/></g>`);
   out.push(`<g class="node${n.hi ? ' hi' : ''}${n.main ? ' main' : ''}"><rect class="shd" x="${f(n.x0 + 3)}" y="${f(n.y0 + 3)}" width="${n.w}" height="${n.h}"/><rect x="${f(n.x0)}" y="${f(n.y0)}" width="${n.w}" height="${n.h}"/><rect class="ic" x="${f(n.x0 + 7)}" y="${f(n.y - 4)}" width="8" height="8"/><text x="${f(n.x0 + 22)}" y="${f(n.y + 4)}">${n.name}</text></g>`);
 }
 out.push(drawPerson(HU.x, HU.y));
