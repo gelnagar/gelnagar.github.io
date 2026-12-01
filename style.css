@@ -280,3 +280,4 @@ a.inl { color: var(--acc); text-decoration: underline; text-underline-offset: 3p
 /* education sits inside About me */
 .subh { margin: 22px 0 12px; font: 700 12px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; border-bottom: 1.5px solid var(--ink); padding-bottom: 8px; }
 .edu-grid { margin-bottom: 10px; }
+.sheet code { font: .95em var(--mono); }
