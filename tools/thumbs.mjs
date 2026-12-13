@@ -4,7 +4,7 @@ import { chromium } from 'playwright';
 
 const SITE = process.env.SITE_URL || 'https://gelnagar.github.io';
 const shots = [
-  { url: `${SITE}/libya-project/`, out: 'img/libya.png',
+  { url: process.env.TRIPOLI_URL || 'https://tripoli.gordonelnagar.dev/', out: 'img/libya.png',
     // hide the AI-password popup and first-visit tip so the map shows
     prep: () => { for (const id of ['welcome', 'tip']) { const e = document.getElementById(id); if (e) e.hidden = true; } } },
   { url: `${SITE}/nmac/nmac-map.html`, out: 'img/nmac.png' },
