@@ -46,6 +46,6 @@ npx playwright install chromium && node tools/thumbs.mjs
 
 ## The projects it links to
 
-- [Tripoli: Open Source](https://github.com/gelnagar/libya-project): a sourced map of Libya under Gaddafi, 1969–2011
+- [Tripoli: Open Source](https://tripoli.gordonelnagar.dev/) ([code](https://github.com/gelnagar/libya-project)): a sourced map of Libya under Gaddafi, 1969–2011
 - [The Leman (NMAC)](https://github.com/gelnagar/nmac): how long does a new method of attack keep working?
 - [PoliSci RAG](https://github.com/gelnagar/rag-polisci): an offline research assistant for long political-science books
