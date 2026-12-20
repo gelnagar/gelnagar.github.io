@@ -284,3 +284,20 @@ a.inl { color: var(--acc); text-decoration: underline; text-underline-offset: 3p
 .latex { white-space: nowrap; }
 .latex sup { font-size: .72em; vertical-align: .24em; margin-left: -.32em; margin-right: -.12em; line-height: 0; }
 .latex sub { font-size: 1em; vertical-align: -.22em; margin-left: -.13em; margin-right: -.1em; line-height: 0; }
+
+/* demo page (demo/index.html) */
+.demo .kicker { margin: 0 0 8px; font: 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--acc); }
+.demo .deck { font-size: 17px; line-height: 1.55; color: var(--ink-2); margin: 8px 0 0; max-width: 66ch; }
+.demo video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; margin: 22px 0 8px; background: #000; border: 1.5px solid var(--ink); }
+.demo .note { font: 11px/1.5 var(--mono); letter-spacing: .04em; color: var(--dim); }
+.demo .links { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 4px; }
+.demo .links .btn { text-decoration: none; color: var(--ink); background: var(--card); }
+.demo .links .btn:first-child { background: var(--acc); color: #fff; }
+.chapters { margin: 0; padding: 0; list-style: none; columns: 2 280px; column-gap: 24px; }
+.chapters li { break-inside: avoid; list-style: none; margin: 0; }
+.chapters button { display: flex; gap: 12px; width: 100%; padding: 6px 0; border: 0; border-bottom: 1px solid var(--hair); background: none; font: inherit; color: var(--ink); text-align: left; cursor: pointer; }
+.chapters button:hover { color: var(--acc-ink); }
+.chapters .t { min-width: 3.2em; font: 12px/1.9 var(--mono); color: var(--acc); }
+.narration p { margin: 0 0 12px; }
+.narration .tag { display: block; font: 10.5px/1.6 var(--mono); letter-spacing: .12em; color: var(--dim); }
+.credits li { font-size: 14.5px; }
