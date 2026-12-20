@@ -25,7 +25,7 @@ Plain HTML and CSS, with no framework and no build step. GitHub Pages serves the
 
 ## Thumbnails that keep themselves current
 
-A GitHub Actions workflow (`.github/workflows/refresh-thumbnails.yml`) runs `tools/thumbs.mjs` every day, and whenever a project repository signals that it has changed. It opens each live project in a browser, takes a new picture and commits it only if the picture differs.
+A GitHub Actions workflow (`.github/workflows/refresh-thumbnails.yml`) runs `tools/thumbs.mjs` every day, and whenever a project repository signals that it has changed. It opens each live project in a browser, takes a new picture and commits it only if the picture differs. The Tripoli card is the exception: it shows a fixed still, the closing frame of the demo (`img/libya-demo.jpg`).
 
 ## Run it locally
 

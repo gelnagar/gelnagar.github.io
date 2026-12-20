@@ -1,12 +1,10 @@
 // Re-takes the Visualizations thumbnails from the live project pages.
+// Tripoli is not re-taken: its card shows a fixed still from the demo (img/libya-demo.jpg, the closing frame).
 // Run by .github/workflows/refresh-thumbnails.yml; locally: npx playwright install chromium && node tools/thumbs.mjs
 import { chromium } from 'playwright';
 
 const SITE = process.env.SITE_URL || 'https://gelnagar.github.io';
 const shots = [
-  { url: process.env.TRIPOLI_URL || 'https://tripoli.gordonelnagar.dev/', out: 'img/libya.png',
-    // hide the AI-password popup and first-visit tip so the map shows
-    prep: () => { for (const id of ['welcome', 'tip']) { const e = document.getElementById(id); if (e) e.hidden = true; } } },
   { url: `${SITE}/nmac/nmac-map.html`, out: 'img/nmac.png' },
 ];
 
