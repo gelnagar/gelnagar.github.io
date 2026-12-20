@@ -16,7 +16,7 @@ Plain HTML and CSS, with no framework and no build step. GitHub Pages serves the
 | `resume.html` | The resume page |
 | `style.css` | One stylesheet for every page |
 | `docs/` | Resume and thesis PDFs |
-| `demo/` | The narrated demo of Tripoli: Open Source: the page, the video (web copy) and its poster |
+| `demo/` | The narrated demo of Tripoli: Open Source: the page, the video (web copy) and its poster (the closing frame) |
 | `img/`, `fonts/` | Pictures and the Inter typeface |
 | `tools/diagram.mjs` | Draws the pipeline diagram and writes it into `index.html`. It refuses to write if any box or line overlaps. |
 | `tools/thumbs.mjs` | Re-takes the project thumbnails from the live project pages |
