@@ -41,7 +41,11 @@ html.vp-lock,html.vp-lock body{overflow:hidden!important;overscroll-behavior:non
 .vp-seek i{position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;background:rgba(255,255,255,.3);border-radius:2px}
 .vp-seek b{position:absolute;left:0;top:50%;height:4px;margin-top:-2px;background:#fff;border-radius:2px;width:0}
 .vp-seek u{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff;left:0}
-.vp-hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;padding:10px 18px;border-radius:20px;background:rgba(0,0,0,.6);color:#fff;font:500 15px/1.2 Inter,system-ui,sans-serif;white-space:nowrap;pointer-events:none}
+.vp-hint{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:14px;padding:22px 26px;border-radius:18px;background:rgba(0,0,0,.66);color:#fff;font:500 15px/1.2 Inter,system-ui,sans-serif;white-space:nowrap;pointer-events:none}
+.vp-phone{width:64px;height:64px;animation:vp-turn 1.5s ease-in-out infinite;transform-origin:50% 50%}
+/* the film is turned 90 degrees clockwise, so the phone turns a quarter anticlockwise to view it */
+@keyframes vp-turn{0%,12%{transform:rotate(0)}48%,74%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+@media (prefers-reduced-motion:reduce){.vp-phone{animation:none;transform:rotate(-90deg)}}
 .vp-hint[hidden]{display:none}
 .vp-time{color:#fff;font:500 13px/1 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;min-width:86px;text-align:right}
 /* Chapters and Narration as tabs */
@@ -193,8 +197,8 @@ function build() {
   layer = document.createElement('div'); layer.className = 'vp-layer'; layer.setAttribute('role', 'dialog'); layer.setAttribute('aria-label', 'Film, full screen');
   layer.innerHTML = '<div class="vp-stage"><div class="vp-ui"><button type="button" class="vp-btn vp-x" aria-label="Exit full screen">' + svg('x') + '</button>'
     + '<div class="vp-bar"><button type="button" class="vp-btn vp-play"></button><button type="button" class="vp-btn vp-mute"></button>'
-    + '<div class="vp-seek" role="slider" aria-label="Seek" tabindex="0"><i></i><b></b><u></u></div><span class="vp-time"></span></div></div>'
-    + '<p class="vp-hint" hidden>Turn your phone sideways</p></div>';
+    + '<div class="vp-seek" role="slider" aria-label="Seek" tabindex="0"><i></i><b></b><u></u></div><span class="vp-time"></span></div></div></div>'
+    + '<div class="vp-hint" hidden role="status"><svg class="vp-phone" viewBox="0 0 48 48" aria-hidden="true"><rect x="15" y="6" width="18" height="36" rx="3.5" fill="none" stroke="currentColor" stroke-width="2.5"/><line x1="21" y1="37" x2="27" y2="37" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><span>Turn your phone sideways</span></div>';
   stage = layer.querySelector('.vp-stage'); ui = layer.querySelector('.vp-ui'); bPlay = layer.querySelector('.vp-play'); bMute = layer.querySelector('.vp-mute');
   seek = layer.querySelector('.vp-seek'); hint = layer.querySelector('.vp-hint'); fill = seek.querySelector('b'); knob = seek.querySelector('u'); tm = layer.querySelector('.vp-time');
   layer.querySelector('.vp-x').addEventListener('click', (e) => { e.stopPropagation(); close(); });
@@ -218,15 +222,15 @@ async function open(startAt) {
     layout();
   }
 }
-// start one second after the tap, so there is time to turn the phone. The tap itself starts the film silently and pauses
+// start 1.5 seconds after the tap, so there is time to turn the phone. The tap itself starts the film silently and pauses
 // it at once: iPhones allow sound only for playback begun by a tap, and that first start unlocks the later one.
 let startT = 0;
 function startSoon() {
   clearTimeout(startT); hint.hidden = !portrait();
   const wasMuted = film.muted; film.muted = true;
   const p = film.play(); const later = () => { film.pause(); film.muted = wasMuted;
-    startT = setTimeout(() => { hint.hidden = true; if (layer && layer.isConnected) film.play().catch(() => {}); }, 1000); };
-  p && p.then ? p.then(later, () => { film.muted = wasMuted; startT = setTimeout(() => { hint.hidden = true; film.play().catch(() => {}); }, 1000); }) : later();
+    startT = setTimeout(() => { hint.hidden = true; if (layer && layer.isConnected) film.play().catch(() => {}); }, 1500); };
+  p && p.then ? p.then(later, () => { film.muted = wasMuted; startT = setTimeout(() => { hint.hidden = true; film.play().catch(() => {}); }, 1500); }) : later();
 }
 function close() {
   clearTimeout(startT);
