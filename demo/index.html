@@ -18,6 +18,39 @@
 <link rel="preload" href="../fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css?v=20261220">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Tripoli, mapped across a century: a demo of Tripoli: Open Source", "description": "A narrated walk through Tripoli: Open Source, an open-source map of Tripoli from 1911 to today where every record cites its source.", "thumbnailUrl": "https://gordonelnagar.dev/demo/tripoli-demo-outro.jpg", "uploadDate": "2026-12-20", "duration": "PT2M51S", "contentUrl": "https://gordonelnagar.dev/demo/tripoli-demo.mp4", "author": {"@type": "Person", "name": "Gordon Elnagar"}}</script>
+<style>
+/* phone player: a full-screen layer that plays the film sideways (see the script at the end) */
+.vp{position:relative}
+.vp-go{position:absolute;inset:0;margin:auto;width:76px;height:76px;border-radius:50%;border:0;background:rgba(0,0,0,.62);color:#fff;display:grid;place-items:center;cursor:pointer}
+.vp-go[hidden]{display:none}
+.vp-go svg{width:34px;height:34px;fill:currentColor;margin-left:4px}
+html.vp-lock,html.vp-lock body{overflow:hidden!important;overscroll-behavior:none}
+.vp-layer{position:fixed;inset:0;z-index:9999;background:#000;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.vp-stage{position:fixed;top:50%;left:50%;width:100vw;height:100vh;width:100dvw;height:100dvh;transform:translate(-50%,-50%) rotate(0deg);background:#000}
+.vp-layer.portrait .vp-stage{width:100vh;height:100vw;width:100dvh;height:100dvw;transform:translate(-50%,-50%) rotate(90deg)}
+.vp-stage video{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;aspect-ratio:auto!important;object-fit:contain;background:#000}
+.vp-ui{position:absolute;inset:0;transition:opacity .25s;opacity:1}
+.vp-ui.hide{opacity:0;pointer-events:none}
+.vp-btn{width:48px;height:48px;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.vp-btn svg{width:24px;height:24px;fill:currentColor}
+.vp-x{position:absolute;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right))}
+.vp-layer.portrait .vp-x{top:max(12px,env(safe-area-inset-right));right:max(12px,env(safe-area-inset-bottom))}
+.vp-bar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;padding:12px max(16px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:linear-gradient(transparent,rgba(0,0,0,.7))}
+.vp-layer.portrait .vp-bar{padding-bottom:max(14px,env(safe-area-inset-left));padding-left:max(16px,env(safe-area-inset-top));padding-right:max(16px,env(safe-area-inset-bottom))}
+.vp-seek{flex:1;height:44px;position:relative;cursor:pointer;touch-action:none}
+.vp-seek i{position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;background:rgba(255,255,255,.3);border-radius:2px}
+.vp-seek b{position:absolute;left:0;top:50%;height:4px;margin-top:-2px;background:#fff;border-radius:2px;width:0}
+.vp-seek u{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff;left:0}
+.vp-time{color:#fff;font:500 13px/1 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;min-width:86px;text-align:right}
+/* Chapters and Narration as tabs */
+.tabs{display:flex;gap:0;margin:22px 0 0;border-bottom:1.5px solid var(--ink)}
+.tabs [role=tab]{border:0;background:none;padding:12px 18px;font:600 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);cursor:pointer;border-right:1px solid var(--hair)}
+.tabs [role=tab]:hover{background:var(--paper);color:var(--ink)}
+.tabs [role=tab][aria-selected=true]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--acc)}
+.tabs [role=tab]:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.tabpanel{padding-top:14px}
+.tabpanel[hidden]{display:none}
+</style>
 </head>
 <body>
 <div class="bar">
@@ -39,14 +72,21 @@
       <p class="deck">A narrated walk through <a href="https://tripoli.gordonelnagar.dev/">Tripoli: Open Source</a>, an open-source map of Libya’s capital from 1911 to today, where every record says what happened, when, and which document says so.</p>
     </header>
 
-    <video id="film" controls preload="none" playsinline width="1920" height="1080" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9" poster="tripoli-demo-outro.jpg" aria-describedby="narration">
-      <source src="tripoli-demo.mp4?v=2" type="video/mp4">
-      Your browser cannot play this video. <a href="tripoli-demo.mp4">Download it (36 MB)</a> instead.
-    </video>
+    <div class="vp" id="vp">
+      <video id="film" controls preload="none" playsinline webkit-playsinline width="1920" height="1080" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9" poster="tripoli-demo-outro.jpg" aria-describedby="narration">
+        <source src="tripoli-demo.mp4?v=2" type="video/mp4">
+        Your browser cannot play this video. <a href="tripoli-demo.mp4">Download it (36 MB)</a> instead.
+      </video>
+      <button type="button" class="vp-go" id="vp-go" hidden aria-label="Play the film full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+    </div>
     <p class="note">Captions are part of the picture; the narration is also written out below. The sound is a dark documentary score.</p>
     <div class="links"><a class="btn" href="https://tripoli.gordonelnagar.dev/">Open the map ↗</a><a class="btn" href="https://github.com/gelnagar/libya-project">Read the code ↗</a></div>
 
-    <h2>Chapters</h2>
+    <div class="tabs" role="tablist" aria-label="About the film">
+      <button type="button" role="tab" id="tab-ch" aria-controls="panel-ch" aria-selected="true">Chapters</button>
+      <button type="button" role="tab" id="tab-na" aria-controls="narration" aria-selected="false" tabindex="-1">Narration</button>
+    </div>
+    <section class="tabpanel" role="tabpanel" id="panel-ch" aria-labelledby="tab-ch">
     <ol class="chapters">
       <li><button type="button" data-t="0"><span class="t">0:00</span>Opening: from the globe to Tripoli</button></li>
       <li><button type="button" data-t="12.8"><span class="t">0:12</span>Why this map exists</button></li>
@@ -58,8 +98,8 @@
       <li><button type="button" data-t="140.8"><span class="t">2:20</span>Asking the AI guide</button></li>
       <li><button type="button" data-t="152.8"><span class="t">2:32</span>Close</button></li>
     </ol>
-
-    <h2 id="narration">Narration</h2>
+    </section>
+    <section class="tabpanel" role="tabpanel" id="narration" aria-labelledby="tab-na" hidden>
     <div class="narration">
       <p><span class="tag">WHY THIS EXISTS // 1911 — PRESENT</span>Since 1911, Tripoli has endured through conquest, revolution, and war, much of what happened never being openly discussed.</p>
       <p><span class="tag">WHY THIS EXISTS // EVIDENCE</span>The map holds the surviving evidence so that what happened to whom can be checked, remembered, and answered for.</p>
@@ -80,6 +120,7 @@
       <p><span class="tag">AI GUIDE // ASK THE ARCHIVE</span>Survivors can ask in plain English or Arabic. The guide answers from the archive’s own records, with a summary and the places on the map.</p>
       <p><span class="tag">MEMORY // WHY IT MATTERS</span>We must bring justice for this history of silence: documenting as precisely as possible with sources anyone can check is essential.</p>
     </div>
+    </section>
 
     <h2>How it was made</h2>
     <p>The walkthrough is the live site, recorded with Playwright while signed in. Nothing is staged: every record, count and quotation on screen is the map’s own data, and the AI guide’s answer is a real one, asked once on camera. The page’s clock was paused and advanced one frame at a time, so every pan and scroll is captured without dropped frames. The opening and closing are drawn frame by frame from Natural Earth coastline data, and the captions and score were composed with ffmpeg.</p>
@@ -106,13 +147,92 @@ const jump = (t) => {
   film.scrollIntoView({ behavior: 'smooth', block: 'center' });
 };
 document.querySelectorAll('.chapters button').forEach((b) => b.addEventListener('click', () => jump(+b.dataset.t)));
-// on a phone, playing goes straight to full screen (sideways fills the screen); iPhone uses its own full-screen player
+// Chapters / Narration tabs (arrow keys move between them)
+const tabs = [...document.querySelectorAll('.tabs [role=tab]')];
+function pick(t, focus) {
+  tabs.forEach((x) => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+  if (focus) t.focus();
+}
+tabs.forEach((t, i) => { t.addEventListener('click', () => pick(t)); t.addEventListener('keydown', (e) => {
+  const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (k) { e.preventDefault(); pick(tabs[(i + k + tabs.length) % tabs.length], true); } }); });
+if (location.hash === '#narration') pick(tabs[1]);
+// ---------- phone player: the film always plays sideways, filling the screen ----------
+// Android: the player layer goes full screen and the screen is locked to landscape (unlocked on exit).
+// iPhone/iPad: Apple allows no element full screen and no orientation lock, so the film plays inline (never in Apple's
+// own player) in a fixed black layer; held upright, the stage is turned 90 degrees so the film fills the screen sideways.
 const phone = matchMedia('(pointer: coarse) and (max-width: 900px)');
-film.addEventListener('play', () => {
-  if (!phone.matches || document.fullscreenElement || document.webkitFullscreenElement) return;
-  if (film.requestFullscreen) film.requestFullscreen({ navigationUI: 'hide' }).then(() => { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {}); }).catch(() => {});
-  else if (film.webkitEnterFullscreen) film.webkitEnterFullscreen();
-});
+const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const vp = document.getElementById('vp'), go = document.getElementById('vp-go');
+const ICON = { play: '<path d="M8 5v14l11-7z"/>', pause: '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>', x: '<path d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7l-1.4-1.4L9.2 12 2.9 5.7l1.4-1.4 6.3 6.3 6.3-6.3z"/>',
+  sound: '<path d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/>',
+  muted: '<path d="M3 9v6h4l5 5V4L7 9zm18.6 1.4L20.2 9 18 11.2 15.8 9l-1.4 1.4 2.2 2.2-2.2 2.2 1.4 1.4 2.2-2.2 2.2 2.2 1.4-1.4-2.2-2.2z"/>' };
+const svg = (k) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICON[k] + '</svg>';
+let layer = null, stage, ui, bPlay, bMute, seek, fill, knob, tm, hideT = 0;
+const fmt = (s) => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+function portrait() { return window.innerHeight > window.innerWidth; }
+function layout() { if (layer) layer.classList.toggle('portrait', portrait()); }
+function paint() {
+  if (!layer) return;
+  const d = film.duration || 0, f = d ? film.currentTime / d : 0;
+  fill.style.width = (f * 100) + '%'; knob.style.left = (f * 100) + '%';
+  tm.textContent = fmt(film.currentTime) + ' / ' + fmt(d);
+  bPlay.innerHTML = svg(film.paused ? 'play' : 'pause'); bPlay.setAttribute('aria-label', film.paused ? 'Play' : 'Pause');
+  bMute.innerHTML = svg(film.muted ? 'muted' : 'sound'); bMute.setAttribute('aria-label', film.muted ? 'Sound on' : 'Mute');
+}
+function show() { ui.classList.remove('hide'); clearTimeout(hideT); if (!film.paused) hideT = setTimeout(() => ui.classList.add('hide'), 3000); }
+// where along the bar a touch falls; when the stage is turned 90 degrees clockwise the bar runs down the screen
+function seekTo(e) {
+  const r = seek.getBoundingClientRect(), rot = layer.classList.contains('portrait');
+  const f = rot ? (e.clientY - r.top) / r.height : (e.clientX - r.left) / r.width;
+  if (film.duration) film.currentTime = Math.min(1, Math.max(0, f)) * film.duration;
+  paint(); show();
+}
+function build() {
+  layer = document.createElement('div'); layer.className = 'vp-layer'; layer.setAttribute('role', 'dialog'); layer.setAttribute('aria-label', 'Film, full screen');
+  layer.innerHTML = '<div class="vp-stage"><div class="vp-ui"><button type="button" class="vp-btn vp-x" aria-label="Exit full screen">' + svg('x') + '</button>'
+    + '<div class="vp-bar"><button type="button" class="vp-btn vp-play"></button><button type="button" class="vp-btn vp-mute"></button>'
+    + '<div class="vp-seek" role="slider" aria-label="Seek" tabindex="0"><i></i><b></b><u></u></div><span class="vp-time"></span></div></div></div>';
+  stage = layer.querySelector('.vp-stage'); ui = layer.querySelector('.vp-ui'); bPlay = layer.querySelector('.vp-play'); bMute = layer.querySelector('.vp-mute');
+  seek = layer.querySelector('.vp-seek'); fill = seek.querySelector('b'); knob = seek.querySelector('u'); tm = layer.querySelector('.vp-time');
+  layer.querySelector('.vp-x').addEventListener('click', (e) => { e.stopPropagation(); close(); });
+  bPlay.addEventListener('click', (e) => { e.stopPropagation(); film.paused ? film.play().catch(() => {}) : film.pause(); });
+  bMute.addEventListener('click', (e) => { e.stopPropagation(); film.muted = !film.muted; paint(); show(); });
+  seek.addEventListener('pointerdown', (e) => { e.stopPropagation(); seek.setPointerCapture(e.pointerId); seekTo(e); });
+  seek.addEventListener('pointermove', (e) => { if (seek.hasPointerCapture(e.pointerId)) seekTo(e); });
+  layer.addEventListener('click', (e) => { if (e.target.closest('.vp-btn, .vp-seek')) return; if (ui.classList.contains('hide')) show(); else ui.classList.add('hide'); });
+  ['play', 'pause', 'timeupdate', 'durationchange', 'volumechange'].forEach((ev) => film.addEventListener(ev, () => { paint(); if (ev === 'play' || ev === 'pause') show(); }));
+}
+async function open(startAt) {
+  if (layer && layer.isConnected) return;
+  if (!layer) build();
+  stage.insertBefore(film, ui); film.removeAttribute('controls');
+  document.documentElement.classList.add('vp-lock'); document.body.appendChild(layer); layout(); paint(); show();
+  if (startAt != null) { const seekNow = () => { film.currentTime = startAt; }; film.readyState >= 1 ? seekNow() : film.addEventListener('loadedmetadata', seekNow, { once: true }); }
+  const playing = film.play(); if (playing && playing.catch) playing.catch(() => {});
+  if (!IOS && layer.requestFullscreen) {
+    try { await layer.requestFullscreen({ navigationUI: 'hide' }); } catch (e) {}
+    try { await screen.orientation.lock('landscape'); } catch (e) {}       // a browser or webview may refuse: the stage turns instead
+    layout();
+  }
+}
+function close() {
+  if (!layer || !layer.isConnected) return;
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  try { screen.orientation.unlock(); } catch (e) {}
+  film.pause(); vp.insertBefore(film, go); film.setAttribute('controls', ''); if (phone.matches) film.removeAttribute('controls');
+  layer.remove(); document.documentElement.classList.remove('vp-lock'); clearTimeout(hideT);
+}
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && layer && layer.isConnected) close(); });
+addEventListener('resize', layout); addEventListener('orientationchange', () => setTimeout(layout, 120));
+function setMode() {
+  if (layer && layer.isConnected) return;
+  if (phone.matches) { film.removeAttribute('controls'); go.hidden = false; } else { film.setAttribute('controls', ''); go.hidden = true; }
+}
+setMode(); phone.addEventListener ? phone.addEventListener('change', setMode) : phone.addListener(setMode);
+go.addEventListener('click', () => open());
+film.addEventListener('click', () => { if (phone.matches && !(layer && layer.isConnected)) open(); });
+// chapters on a phone open the full-screen player at the chapter
+document.querySelectorAll('.chapters button').forEach((b) => b.addEventListener('click', (e) => { if (phone.matches) { e.stopImmediatePropagation(); open(+b.dataset.t); } }, true));
 </script>
 </body>
 </html>
