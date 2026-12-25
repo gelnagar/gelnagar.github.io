@@ -78,12 +78,13 @@ html.vp-lock,html.vp-lock body{overflow:hidden!important;overscroll-behavior:non
       <p class="deck">A narrated walk through <a href="https://tripoli.gordonelnagar.dev/">Tripoli: Open Source</a>, an open-source map of Libya’s capital from 1911 to today, where every record says what happened, when, and which document says so.</p>
     </header>
 
-    <div class="vp" id="vp">
+    <section class="film" id="v1" aria-label="The first film">
+    <div class="vp">
       <video id="film" controls preload="none" playsinline webkit-playsinline width="1920" height="1080" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9" poster="tripoli-demo-outro.jpg" aria-describedby="narration">
         <source src="tripoli-demo.mp4?v=2" type="video/mp4">
         Your browser cannot play this video. <a href="tripoli-demo.mp4">Download it (36 MB)</a> instead.
       </video>
-      <button type="button" class="vp-go" id="vp-go" hidden aria-label="Play the film full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+      <button type="button" class="vp-go" hidden aria-label="Play the film full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
     </div>
     <p class="note">Captions are part of the picture; the narration is also written out below. The sound is a dark documentary score.</p>
     <div class="links"><a class="btn" href="https://tripoli.gordonelnagar.dev/">Open the map ↗</a><a class="btn" href="https://github.com/gelnagar/libya-project">Read the code ↗</a></div>
@@ -127,13 +128,57 @@ html.vp-lock,html.vp-lock body{overflow:hidden!important;overscroll-behavior:non
       <p><span class="tag">MEMORY // WHY IT MATTERS</span>We must bring justice for this history of silence: documenting as precisely as possible with sources anyone can check is essential.</p>
     </div>
     </section>
+    </section>
+
+    <section class="film" id="v2" aria-labelledby="v2-title">
+    <h2 id="v2-title">V2</h2>
+    <p class="kicker">3 min 25 s · Recorded December 2026</p>
+    <p class="deck">A narrated walk from a street to a date, a document, a person, and back to the street.</p>
+    <div class="vp">
+      <video id="film-v2" controls preload="none" playsinline webkit-playsinline width="1920" height="1080" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9" poster="tripoli-demo-v2-outro.jpg" aria-describedby="narration-v2">
+        <source src="tripoli-demo-v2.mp4" type="video/mp4">
+        Your browser cannot play this video. <a href="tripoli-demo-v2.mp4">Download it (58 MB)</a> instead.
+      </video>
+      <button type="button" class="vp-go" hidden aria-label="Play V2 full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+    </div>
+    <p class="note">Captions are part of the picture; the narration is also written out below. Most of V2 shows what any visitor can open; the AI guide is a signed-in view.</p>
+
+    <div class="tabs" role="tablist" aria-label="About V2">
+      <button type="button" role="tab" id="tab-ch-v2" aria-controls="panel-ch-v2" aria-selected="true">Chapters</button>
+      <button type="button" role="tab" id="tab-na-v2" aria-controls="narration-v2" aria-selected="false" tabindex="-1">Narration</button>
+    </div>
+    <section class="tabpanel" role="tabpanel" id="panel-ch-v2" aria-labelledby="tab-ch-v2">
+    <ol class="chapters">
+      <li><button type="button" data-t="0"><span class="t">0:00</span>How far can you follow a single point?</button></li>
+      <li><button type="button" data-t="46"><span class="t">0:46</span>Time and place</button></li>
+      <li><button type="button" data-t="72.5"><span class="t">1:12</span>The evidence</button></li>
+      <li><button type="button" data-t="96"><span class="t">1:36</span>In memory</button></li>
+      <li><button type="button" data-t="121.5"><span class="t">2:01</span>The files</button></li>
+      <li><button type="button" data-t="161"><span class="t">2:41</span>Ask the archive</button></li>
+      <li><button type="button" data-t="185.5"><span class="t">3:05</span>Return to the coast</button></li>
+    </ol>
+    </section>
+    <section class="tabpanel" role="tabpanel" id="narration-v2" aria-labelledby="tab-na-v2" hidden>
+    <div class="narration">
+      <p><span class="tag">OPENING</span>How far can you follow a single point on a map? Start here. Tripoli. Since 1911, Tripoli has lived through occupation, revolution and war. This archive brings more than a century of records back to the streets where that history unfolded.</p>
+      <p><span class="tag">TIME AND PLACE</span>Move from the city to a single street. Along the bottom, each year has its own place on the timeline. Select 1969 through 2011, the years of Gaddafi’s rule. Choose prisons and security sites. Then follow the map east, to Benghazi.</p>
+      <p><span class="tag">THE EVIDENCE</span>Back in Tripoli, open the record for the Abu Salim prison massacre. The date is here. So is the estimate of how many people were killed. Follow a citation. Read the passage behind it. The earliest reports gave another date. The record keeps both.</p>
+      <p><span class="tag">IN MEMORY</span>Abu Salim prison. June 1996. The archive puts the death toll at up to 1,200 prisoners.</p>
+      <p><span class="tag">THE FILES</span>In the Intelligence view, the archive brings together people, organizations and places mentioned in the files. Search for Edwin Wilson. Select one connection. What, exactly, ties these two entries together? A news report from 1981: the two men were indicted together. The note also says what that does not prove. And when a place is mapped, the file leads back to the ground.</p>
+      <p><span class="tag">ASK THE ARCHIVE</span>Which places in Tripoli were hit in the 1986 American air raid? The guide suggests places to explore. Open one, and check the sources for yourself.</p>
+      <p><span class="tag">RETURN TO THE COAST</span>What happened here happened to real people. This record is kept so that it can be checked, and remembered.</p>
+    </div>
+    </section>
+    </section>
 
     <h2>How it was made</h2>
     <p>The walkthrough is the live site, recorded with Playwright while signed in. Nothing is staged: every record, count and quotation on screen is the map’s own data, and the AI guide’s answer is a real one, asked once on camera. The page’s clock was paused and advanced one frame at a time, so every pan and scroll is captured without dropped frames. The opening and closing are drawn frame by frame from Natural Earth coastline data, and the captions and score were composed with ffmpeg.</p>
+    <p>V2 was filmed the same way, as a visitor; only the shot of the AI guide comes from the first, signed-in recording. Its voice is synthetic, made with ElevenLabs, and its score joins ElevenLabs music with parts made in software for the film.</p>
 
     <h2>Credits</h2>
     <ul class="credits">
-      <li>Music: “<a href="https://pixabay.com/music/ambient-dark-documentary-647867/">Dark Documentary</a>” by <a href="https://pixabay.com/users/sub_clair-55456531/">Sub_Clair</a>, via Pixabay, used under the <a href="https://pixabay.com/service/license-summary/">Pixabay Content License</a>.</li>
+      <li>Music in the first film: “<a href="https://pixabay.com/music/ambient-dark-documentary-647867/">Dark Documentary</a>” by <a href="https://pixabay.com/users/sub_clair-55456531/">Sub_Clair</a>, via Pixabay, used under the <a href="https://pixabay.com/service/license-summary/">Pixabay Content License</a>.</li>
+      <li>V2: the narration (voice “Jacob L.”), part of the score and some of the sound effects were generated with <a href="https://elevenlabs.io">ElevenLabs</a> (elevenlabs.io).</li>
       <li>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</li>
       <li>1983 satellite frame: declassified imagery from the U.S. Geological Survey’s <a href="https://earthexplorer.usgs.gov/">EarthExplorer</a> (public domain).</li>
       <li>Coastlines and borders in the opening and closing: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain).</li>
@@ -145,30 +190,37 @@ html.vp-lock,html.vp-lock body{overflow:hidden!important;overscroll-behavior:non
 <footer><span>© <span id="y"></span> Gordon Elnagar</span><span>gordonelnagar.dev</span></footer>
 <script>
 document.getElementById('y').textContent = new Date().getFullYear();
-// chapters: jump the video to the chapter and play
-const film = document.getElementById('film');
-const jump = (t) => {
-  const go = () => { film.currentTime = t; film.play(); };
-  if (film.readyState >= 1) go(); else { film.addEventListener('loadedmetadata', go, { once: true }); film.preload = 'metadata'; film.load(); }
-  film.scrollIntoView({ behavior: 'smooth', block: 'center' });
-};
-document.querySelectorAll('.chapters button').forEach((b) => b.addEventListener('click', () => jump(+b.dataset.t)));
-// Chapters / Narration tabs (arrow keys move between them)
-const tabs = [...document.querySelectorAll('.tabs [role=tab]')];
-function pick(t, focus) {
-  tabs.forEach((x) => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
-  if (focus) t.focus();
-}
-tabs.forEach((t, i) => { t.addEventListener('click', () => pick(t)); t.addEventListener('keydown', (e) => {
-  const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (k) { e.preventDefault(); pick(tabs[(i + k + tabs.length) % tabs.length], true); } }); });
-if (location.hash === '#narration') pick(tabs[1]);
+// every film on the page is one block (.film): its player, its chapters and its tabs
+const films = [...document.querySelectorAll('.film video')];
+films.forEach((f) => f.addEventListener('play', () => films.forEach((o) => { if (o !== f) o.pause(); })));     // one film at a time
+document.querySelectorAll('.film').forEach((block) => {
+  // chapters: jump the video to the chapter and play
+  const film = block.querySelector('video');
+  const jump = (t) => {
+    const go = () => { film.currentTime = t; film.play(); };
+    if (film.readyState >= 1) go(); else { film.addEventListener('loadedmetadata', go, { once: true }); film.preload = 'metadata'; film.load(); }
+    film.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+  block.querySelectorAll('.chapters button').forEach((b) => b.addEventListener('click', () => jump(+b.dataset.t)));
+  // Chapters / Narration tabs (arrow keys move between them)
+  const tabs = [...block.querySelectorAll('.tabs [role=tab]')];
+  function pick(t, focus) {
+    tabs.forEach((x) => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+    if (focus) t.focus();
+  }
+  tabs.forEach((t, i) => { t.addEventListener('click', () => pick(t)); t.addEventListener('keydown', (e) => {
+    const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (k) { e.preventDefault(); pick(tabs[(i + k + tabs.length) % tabs.length], true); } }); });
+  if (location.hash === '#' + tabs[1].getAttribute('aria-controls')) pick(tabs[1]);
+  phonePlayer(block, film);
+});
 // ---------- phone player: the film always plays sideways, filling the screen ----------
 // Android: the player layer goes full screen and the screen is locked to landscape (unlocked on exit).
 // iPhone/iPad: Apple allows no element full screen and no orientation lock, so the film plays inline (never in Apple's
 // own player) in a fixed black layer; held upright, the stage is turned 90 degrees so the film fills the screen sideways.
+function phonePlayer(block, film) {
 const phone = matchMedia('(pointer: coarse) and (max-width: 900px)');
 const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-const vp = document.getElementById('vp'), go = document.getElementById('vp-go');
+const vp = block.querySelector('.vp'), go = block.querySelector('.vp-go');
 const ICON = { play: '<path d="M8 5v14l11-7z"/>', pause: '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>', x: '<path d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7l-1.4-1.4L9.2 12 2.9 5.7l1.4-1.4 6.3 6.3 6.3-6.3z"/>',
   sound: '<path d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/>',
   muted: '<path d="M3 9v6h4l5 5V4L7 9zm18.6 1.4L20.2 9 18 11.2 15.8 9l-1.4 1.4 2.2 2.2-2.2 2.2 1.4 1.4 2.2-2.2 2.2 2.2 1.4-1.4-2.2-2.2z"/>' };
@@ -250,7 +302,8 @@ setMode(); phone.addEventListener ? phone.addEventListener('change', setMode) : 
 go.addEventListener('click', () => open());
 film.addEventListener('click', () => { if (phone.matches && !(layer && layer.isConnected)) open(); });
 // chapters on a phone open the full-screen player at the chapter
-document.querySelectorAll('.chapters button').forEach((b) => b.addEventListener('click', (e) => { if (phone.matches) { e.stopImmediatePropagation(); open(+b.dataset.t); } }, true));
+block.querySelectorAll('.chapters button').forEach((b) => b.addEventListener('click', (e) => { if (phone.matches) { e.stopImmediatePropagation(); open(+b.dataset.t); } }, true));
+}
 </script>
 </body>
 </html>
