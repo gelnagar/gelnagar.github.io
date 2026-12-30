@@ -9,7 +9,7 @@
 <meta property="og:type" content="video.other">
 <meta property="og:title" content="Tripoli, mapped across a century: a six-minute demo">
 <meta property="og:description" content="A narrated walk through Tripoli: Open Source, a sourced map of Libya's capital from 1911 to today.">
-<meta property="og:image" content="https://gordonelnagar.dev/demo/tripoli-demo-outro.jpg?v=3">
+<meta property="og:image" content="https://gordonelnagar.dev/demo/tripoli-demo-outro.jpg?v=4">
 <meta property="og:url" content="https://gordonelnagar.dev/demo/">
 <link rel="canonical" href="https://gordonelnagar.dev/demo/">
 <link rel="icon" href="../favicon.ico" sizes="any">
@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <link rel="preload" href="../fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css?v=20261220">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Tripoli, mapped across a century: a demo of Tripoli: Open Source", "description": "A narrated walk through Tripoli: Open Source, an open-source map of Tripoli from 1911 to today where every record cites its source.", "thumbnailUrl": "https://gordonelnagar.dev/demo/tripoli-demo-outro.jpg?v=3", "uploadDate": "2026-12-30", "duration": "PT5M58S", "contentUrl": "https://gordonelnagar.dev/demo/tripoli-demo.mp4", "author": {"@type": "Person", "name": "Gordon Elnagar"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Tripoli, mapped across a century: a demo of Tripoli: Open Source", "description": "A narrated walk through Tripoli: Open Source, an open-source map of Tripoli from 1911 to today where every record cites its source.", "thumbnailUrl": "https://gordonelnagar.dev/demo/tripoli-demo-outro.jpg?v=4", "uploadDate": "2026-12-30", "duration": "PT5M58S", "contentUrl": "https://gordonelnagar.dev/demo/tripoli-demo.mp4", "author": {"@type": "Person", "name": "Gordon Elnagar"}}</script>
 <style>
 /* phone player: a full-screen layer that plays the film sideways (see the script at the end) */
 .vp{position:relative}
@@ -41,8 +41,8 @@ html.vp-lock,html.vp-lock body{overflow:hidden!important;overscroll-behavior:non
 .vp-seek i{position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;background:rgba(255,255,255,.3);border-radius:2px}
 .vp-seek b{position:absolute;left:0;top:50%;height:4px;margin-top:-2px;background:#fff;border-radius:2px;width:0}
 .vp-seek u{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff;left:0}
-.vp-hint{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:14px;padding:22px 26px;border-radius:18px;background:rgba(0,0,0,.66);color:#fff;font:500 15px/1.2 Inter,system-ui,sans-serif;white-space:nowrap;pointer-events:none}
-.vp-phone{width:64px;height:64px;animation:vp-turn 1.5s ease-in-out infinite;transform-origin:50% 50%}
+.vp-hint{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:14px;padding:22px 26px;border-radius:18px;background:rgba(0,0,0,.66);color:#fff;font:600 19px/1.2 Inter,system-ui,sans-serif;white-space:nowrap;pointer-events:none}
+.vp-phone{width:112px;height:112px;animation:vp-turn 1.75s ease-in-out infinite;transform-origin:50% 50%}
 /* the film is turned 90 degrees clockwise, so the phone turns a quarter anticlockwise to view it */
 @keyframes vp-turn{0%,12%{transform:rotate(0)}48%,74%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
 @media (prefers-reduced-motion:reduce){.vp-phone{animation:none;transform:rotate(-90deg)}}
@@ -80,7 +80,7 @@ html.vp-lock,html.vp-lock body{overflow:hidden!important;overscroll-behavior:non
 
     <section class="film" id="v1" aria-label="The film">
     <div class="vp">
-      <video id="film" controls preload="none" playsinline webkit-playsinline width="1920" height="1080" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9" poster="tripoli-demo-outro.jpg?v=3" aria-describedby="narration">
+      <video id="film" controls preload="none" playsinline webkit-playsinline width="1920" height="1080" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9" poster="tripoli-demo-outro.jpg?v=4" aria-describedby="narration">
         <source src="tripoli-demo.mp4?v=3" type="video/mp4">
         Your browser cannot play this video. <a href="tripoli-demo.mp4">Download it (90 MB)</a> instead.
       </video>
@@ -225,15 +225,15 @@ async function open(startAt) {
     layout();
   }
 }
-// start 1.5 seconds after the tap, so there is time to turn the phone. The tap itself starts the film silently and pauses
+// start 3.5 seconds after the tap when the phone is upright (1.5 when it is already sideways), so there is time to turn it. The tap itself starts the film silently and pauses
 // it at once: iPhones allow sound only for playback begun by a tap, and that first start unlocks the later one.
 let startT = 0;
 function startSoon() {
-  clearTimeout(startT); hint.hidden = !portrait();
+  clearTimeout(startT); hint.hidden = !portrait(); const wait = portrait() ? 3500 : 1500;
   const wasMuted = film.muted; film.muted = true;
   const p = film.play(); const later = () => { film.pause(); film.muted = wasMuted;
-    startT = setTimeout(() => { hint.hidden = true; if (layer && layer.isConnected) film.play().catch(() => {}); }, 1500); };
-  p && p.then ? p.then(later, () => { film.muted = wasMuted; startT = setTimeout(() => { hint.hidden = true; film.play().catch(() => {}); }, 1500); }) : later();
+    startT = setTimeout(() => { hint.hidden = true; if (layer && layer.isConnected) film.play().catch(() => {}); }, wait); };
+  p && p.then ? p.then(later, () => { film.muted = wasMuted; startT = setTimeout(() => { hint.hidden = true; film.play().catch(() => {}); }, wait); }) : later();
 }
 function close() {
   clearTimeout(startT);
