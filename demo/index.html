@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Demo: Tripoli, mapped across a century · Gordon Elnagar</title>
-<meta name="description" content="A narrated 2½-minute demo of Tripoli: Open Source, an open-source map of Tripoli from 1911 to today where every record cites its source.">
+<meta name="description" content="A narrated six-minute demo of Tripoli: Open Source, an open-source map of Tripoli from 1911 to today where every record cites its source.">
 <meta name="theme-color" content="#eef0f3">
 <meta property="og:type" content="video.other">
-<meta property="og:title" content="Tripoli, mapped across a century: a 3-minute demo">
+<meta property="og:title" content="Tripoli, mapped across a century: a six-minute demo">
 <meta property="og:description" content="A narrated walk through Tripoli: Open Source, a sourced map of Libya's capital from 1911 to today.">
-<meta property="og:image" content="https://gordonelnagar.dev/demo/tripoli-demo-outro.jpg">
+<meta property="og:image" content="https://gordonelnagar.dev/demo/tripoli-demo-outro.jpg?v=3">
 <meta property="og:url" content="https://gordonelnagar.dev/demo/">
 <link rel="canonical" href="https://gordonelnagar.dev/demo/">
 <link rel="icon" href="../favicon.ico" sizes="any">
@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <link rel="preload" href="../fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css?v=20261220">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Tripoli, mapped across a century: a demo of Tripoli: Open Source", "description": "A narrated walk through Tripoli: Open Source, an open-source map of Tripoli from 1911 to today where every record cites its source.", "thumbnailUrl": "https://gordonelnagar.dev/demo/tripoli-demo-outro.jpg", "uploadDate": "2026-12-20", "duration": "PT2M51S", "contentUrl": "https://gordonelnagar.dev/demo/tripoli-demo.mp4", "author": {"@type": "Person", "name": "Gordon Elnagar"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Tripoli, mapped across a century: a demo of Tripoli: Open Source", "description": "A narrated walk through Tripoli: Open Source, an open-source map of Tripoli from 1911 to today where every record cites its source.", "thumbnailUrl": "https://gordonelnagar.dev/demo/tripoli-demo-outro.jpg?v=3", "uploadDate": "2026-12-30", "duration": "PT5M58S", "contentUrl": "https://gordonelnagar.dev/demo/tripoli-demo.mp4", "author": {"@type": "Person", "name": "Gordon Elnagar"}}</script>
 <style>
 /* phone player: a full-screen layer that plays the film sideways (see the script at the end) */
 .vp{position:relative}
@@ -73,20 +73,20 @@ html.vp-lock,html.vp-lock body{overflow:hidden!important;overscroll-behavior:non
 <main class="cv demo">
   <article class="box sheet">
     <header>
-      <p class="kicker">Demo · 2 min 51 s · Recorded December 2026</p>
+      <p class="kicker">Demo · 5 min 58 s · Recorded December 2026</p>
       <h1>Tripoli, mapped across a century</h1>
       <p class="deck">A narrated walk through <a href="https://tripoli.gordonelnagar.dev/">Tripoli: Open Source</a>, an open-source map of Libya’s capital from 1911 to today, where every record says what happened, when, and which document says so.</p>
     </header>
 
-    <section class="film" id="v1" aria-label="The first film">
+    <section class="film" id="v1" aria-label="The film">
     <div class="vp">
-      <video id="film" controls preload="none" playsinline webkit-playsinline width="1920" height="1080" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9" poster="tripoli-demo-outro.jpg" aria-describedby="narration">
-        <source src="tripoli-demo.mp4?v=2" type="video/mp4">
-        Your browser cannot play this video. <a href="tripoli-demo.mp4">Download it (36 MB)</a> instead.
+      <video id="film" controls preload="none" playsinline webkit-playsinline width="1920" height="1080" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9" poster="tripoli-demo-outro.jpg?v=3" aria-describedby="narration">
+        <source src="tripoli-demo.mp4?v=3" type="video/mp4">
+        Your browser cannot play this video. <a href="tripoli-demo.mp4">Download it (90 MB)</a> instead.
       </video>
       <button type="button" class="vp-go" hidden aria-label="Play the film full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
     </div>
-    <p class="note">Captions are part of the picture; the narration is also written out below. The sound is a dark documentary score.</p>
+    <p class="note">Captions are part of the picture; the narration is also written out below. The film describes killings and shows archive footage of Muammar Gaddafi.</p>
     <div class="links"><a class="btn" href="https://tripoli.gordonelnagar.dev/">Open the map ↗</a><a class="btn" href="https://github.com/gelnagar/libya-project">Read the code ↗</a></div>
 
     <div class="tabs" role="tablist" aria-label="About the film">
@@ -96,91 +96,42 @@ html.vp-lock,html.vp-lock body{overflow:hidden!important;overscroll-behavior:non
     <section class="tabpanel" role="tabpanel" id="panel-ch" aria-labelledby="tab-ch">
     <ol class="chapters">
       <li><button type="button" data-t="0"><span class="t">0:00</span>Opening: from the globe to Tripoli</button></li>
-      <li><button type="button" data-t="12.8"><span class="t">0:12</span>Why this map exists</button></li>
-      <li><button type="button" data-t="28.8"><span class="t">0:28</span>Moving around: zoom, timeline and years</button></li>
-      <li><button type="button" data-t="52.8"><span class="t">0:52</span>Layers and regions</button></li>
-      <li><button type="button" data-t="68.8"><span class="t">1:08</span>Opening a record: Abu Salim</button></li>
-      <li><button type="button" data-t="84.8"><span class="t">1:24</span>In memory</button></li>
-      <li><button type="button" data-t="100.8"><span class="t">1:40</span>Intelligence: the people in the files</button></li>
-      <li><button type="button" data-t="140.8"><span class="t">2:20</span>Asking the AI guide</button></li>
-      <li><button type="button" data-t="152.8"><span class="t">2:32</span>Close</button></li>
+      <li><button type="button" data-t="46"><span class="t">0:46</span>Ontology: source, claim, subject</button></li>
+      <li><button type="button" data-t="79.8"><span class="t">1:19</span>One event, traced: Benghazi, February 1987</button></li>
+      <li><button type="button" data-t="135.3"><span class="t">2:15</span>Archive film: Gaddafi in Tripoli, 2006</button></li>
+      <li><button type="button" data-t="148.3"><span class="t">2:28</span>Archive film: his bodyguards in Brussels, 2004</button></li>
+      <li><button type="button" data-t="164.3"><span class="t">2:44</span>Intelligence: three cases</button></li>
+      <li><button type="button" data-t="222.2"><span class="t">3:42</span>Abu Salim, June 1996</button></li>
+      <li><button type="button" data-t="308.4"><span class="t">5:08</span>Benghazi: Qar Yunis camp</button></li>
+      <li><button type="button" data-t="324.9"><span class="t">5:24</span>Other cities</button></li>
+      <li><button type="button" data-t="339.4"><span class="t">5:39</span>Close</button></li>
     </ol>
     </section>
     <section class="tabpanel" role="tabpanel" id="narration" aria-labelledby="tab-na" hidden>
     <div class="narration">
-      <p><span class="tag">WHY THIS EXISTS // 1911 — PRESENT</span>Since 1911, Tripoli has endured through conquest, revolution, and war, much of what happened never being openly discussed.</p>
-      <p><span class="tag">WHY THIS EXISTS // EVIDENCE</span>The map holds the surviving evidence so that what happened to whom can be checked, remembered, and answered for.</p>
-      <p><span class="tag">NAVIGATE // PAN &amp; ZOOM</span>Drag to move and use the zoom controls to go from the whole city down to single streets. Every marker sits where a source places it.</p>
-      <p><span class="tag">NAVIGATE // TIMELINE</span>The timeline along the bottom runs from 1911 to today. Hover over it to see how many records fall in each year.</p>
-      <p><span class="tag">NAVIGATE // 1969 — 2011</span>Drag across a span of years to show only that period. Here the map narrows to Gaddafi’s rule, from 1969 to 2011.</p>
-      <p><span class="tag">NAVIGATE // LAYERS</span>The Layers panel filters by kind of event. Choosing prisons and security leaves the network of sites that held political prisoners.</p>
-      <p><span class="tag">NAVIGATE // REGIONS</span>The same records reach beyond the capital: switching region carries the map and its evidence to Benghazi and the east.</p>
-      <p><span class="tag">NAVIGATE // OPEN A RECORD</span>Click any marker to open its record: what happened, when, how certain it is, and which documents say so.</p>
-      <p><span class="tag">NAVIGATE // READ THE EVIDENCE</span>Each record keeps its sources and says plainly where they disagree, so readers can judge the evidence for themselves.</p>
-      <p><span class="tag">MEMORIAL // IN MEMORY</span>The memorial gathers the people behind the records: about 1,200 men killed in Abu Salim prison in a single day in 1996, and many more.</p>
-      <p><span class="tag">MEMORIAL // THE UNCOUNTED</span>Each dark dot is one person counted; the paler dots stand for those no record names. Closing it returns you to the map.</p>
-      <p><span class="tag">INTELLIGENCE // ENTITY GRAPH</span>The Intelligence view turns declassified files into a web of people, organisations and places, linked wherever the documents connect them.</p>
-      <p><span class="tag">INTELLIGENCE // FILTER BY TYPE</span>Filtering by type isolates a single thread, here the agents and covert operators who appear in the files.</p>
-      <p><span class="tag">INTELLIGENCE // CROSS-REFERENCE</span>Search finds a single figure and lights up everything tied to him: Edwin Wilson, a former CIA officer indicted for selling explosives to Libya.</p>
-      <p><span class="tag">INTELLIGENCE // WHY THEY CONNECT</span>Every link can explain itself: a short note on why two entries are connected, with the documents behind it.</p>
-      <p><span class="tag">INTELLIGENCE // BACK TO THE GROUND</span>Where a file names a mapped place, one click carries you back to it, joining the intelligence record to the ground.</p>
-      <p><span class="tag">AI GUIDE // ASK THE ARCHIVE</span>Survivors can ask in plain English or Arabic. The guide answers from the archive’s own records, with a summary and the places on the map.</p>
-      <p><span class="tag">MEMORY // WHY IT MATTERS</span>We must bring justice for this history of silence: documenting as precisely as possible with sources anyone can check is essential.</p>
-    </div>
-    </section>
-    </section>
-
-    <section class="film" id="v2" aria-labelledby="v2-title">
-    <h2 id="v2-title">V2</h2>
-    <p class="kicker">3 min 25 s · Recorded December 2026</p>
-    <p class="deck">A narrated walk from a street to a date, a document, a person, and back to the street.</p>
-    <div class="vp">
-      <video id="film-v2" controls preload="none" playsinline webkit-playsinline width="1920" height="1080" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9" poster="tripoli-demo-v2-outro.jpg" aria-describedby="narration-v2">
-        <source src="tripoli-demo-v2.mp4" type="video/mp4">
-        Your browser cannot play this video. <a href="tripoli-demo-v2.mp4">Download it (58 MB)</a> instead.
-      </video>
-      <button type="button" class="vp-go" hidden aria-label="Play V2 full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
-    </div>
-    <p class="note">Captions are part of the picture; the narration is also written out below. Most of V2 shows what any visitor can open; the AI guide is a signed-in view.</p>
-
-    <div class="tabs" role="tablist" aria-label="About V2">
-      <button type="button" role="tab" id="tab-ch-v2" aria-controls="panel-ch-v2" aria-selected="true">Chapters</button>
-      <button type="button" role="tab" id="tab-na-v2" aria-controls="narration-v2" aria-selected="false" tabindex="-1">Narration</button>
-    </div>
-    <section class="tabpanel" role="tabpanel" id="panel-ch-v2" aria-labelledby="tab-ch-v2">
-    <ol class="chapters">
-      <li><button type="button" data-t="0"><span class="t">0:00</span>How far can you follow a single point?</button></li>
-      <li><button type="button" data-t="46"><span class="t">0:46</span>Time and place</button></li>
-      <li><button type="button" data-t="72.5"><span class="t">1:12</span>The evidence</button></li>
-      <li><button type="button" data-t="96"><span class="t">1:36</span>In memory</button></li>
-      <li><button type="button" data-t="121.5"><span class="t">2:01</span>The files</button></li>
-      <li><button type="button" data-t="161"><span class="t">2:41</span>Ask the archive</button></li>
-      <li><button type="button" data-t="185.5"><span class="t">3:05</span>Return to the coast</button></li>
-    </ol>
-    </section>
-    <section class="tabpanel" role="tabpanel" id="narration-v2" aria-labelledby="tab-na-v2" hidden>
-    <div class="narration">
-      <p><span class="tag">OPENING</span>How far can you follow a single point on a map? Start here. Tripoli. Since 1911, Tripoli has lived through occupation, revolution and war. This archive brings more than a century of records back to the streets where that history unfolded.</p>
-      <p><span class="tag">TIME AND PLACE</span>Move from the city to a single street. Along the bottom, each year has its own place on the timeline. Select 1969 through 2011, the years of Gaddafi’s rule. Choose prisons and security sites. Then follow the map east, to Benghazi.</p>
-      <p><span class="tag">THE EVIDENCE</span>Back in Tripoli, open the record for the Abu Salim prison massacre. The date is here. So is the estimate of how many people were killed. Follow a citation. Read the passage behind it. The earliest reports gave another date. The record keeps both.</p>
-      <p><span class="tag">IN MEMORY</span>Abu Salim prison. June 1996. The archive puts the death toll at up to 1,200 prisoners.</p>
-      <p><span class="tag">THE FILES</span>In the Intelligence view, the archive brings together people, organizations and places mentioned in the files. Search for Edwin Wilson. Select one connection. What, exactly, ties these two entries together? A news report from 1981: the two men were indicted together. The note also says what that does not prove. And when a place is mapped, the file leads back to the ground.</p>
-      <p><span class="tag">ASK THE ARCHIVE</span>Which places in Tripoli were hit in the 1986 American air raid? The guide suggests places to explore. Open one, and check the sources for yourself.</p>
-      <p><span class="tag">RETURN TO THE COAST</span>What happened here happened to real people. This record is kept so that it can be checked, and remembered.</p>
+      <p><span class="tag">OPENING</span>Even the most painful memories must be recounted. Behind every record is a person. Using AI, we analyze declassified files, testimony and press reports, to establish what happened, where, and when. Start here. Tripoli. Since 1911, Tripoli has lived through occupation, revolution and war. This archive brings more than a century of records back to the streets where that history unfolded.</p>
+      <p><span class="tag">ONTOLOGY</span>Behind every point on this map is a structure. An ontology. Source. One document. A report, a telegram, an interview. Claim. What that document says, with the exact passage beside it, where we have it. Subject. The place, or the event, on the map. Sources make claims. Claims support subjects. Without a source, nothing goes on the map.</p>
+      <p><span class="tag">EXAMPLE</span>Benghazi. February, 1987. Six civilians were hanged. Three soldiers were shot. Libyan television showed the killings. The event is confirmed. The date is the 17th of February. The location is estimated, to within half a kilometre. The assessment weighs what the sources say, and names what is still unknown. Eight sources stand behind it. One is Amnesty International, writing in May of that year. These are its words. The claim that ties this document to this event. Every source carries a grade, for how reliable it is, and how well others support it. Source. Claim. Subject. One event, traced back to its documents.</p>
+      <p><span class="tag">SPEECH</span>No narration. Muammar Gaddafi speaking in Tripoli, 23 November 2006.</p>
+      <p><span class="tag">GUARD</span>No narration. Gaddafi’s bodyguards in Brussels, 27 April 2004; the sound is his 2006 speech in Tripoli.</p>
+      <p><span class="tag">INTELLIGENCE</span>Behind the speeches were people, money and orders. The intelligence view shows how they connect in declassified files. Case one. Edwin Wilson, a former CIA man. This link joins him to Frank Terpil. The files say both were indicted over their work for Libya. Case two. Yvonne Fletcher, a British police officer, shot dead outside the Libyan mission in London in nineteen eighty-four. One report names a Libyan as the man blamed. A Libyan newspaper blamed Britain. The archive marks both as reported, not proven. Case three. Mansur Kikhia, a dissident. He disappeared from a hotel in Cairo in nineteen ninety-three. A CIA report suggested Libyan operatives took him.</p>
+      <p><span class="tag">ABU SALIM</span>Now, the event at the centre of this archive. The Abu Salim prison massacre. The archive gives the toll as an estimate. Up to twelve hundred prisoners. One survivor gave this account, hour by hour. 28 June, 4:30 in the afternoon. Three inmates seize the keys from a guard delivering dinner. Blocks 3 to 6 are opened. Seven men are shot dead in the courtyards. The seven dead, and 120 seriously ill prisoners, are taken away on buses, presumed killed. 29 June, dawn. Prisoners from Blocks 1 and 2 are led into a walled courtyard. 10:45 in the morning. Explosions, then about two hours of automatic fire. By 2010, about 800 families had received death certificates, without bodies or causes of death. The sources do not all agree. Some give another date. Some give another number. The archive shows each one, and says who said it.</p>
+      <p><span class="tag">BENGHAZI</span>The map does not end in Tripoli. In Benghazi, this army camp is where Gaddafi, by his own account, planned the coup of nineteen sixty-nine.</p>
+      <p><span class="tag">OTHER CITIES</span>And there are other cities. Sirte. Sabha. Derna. Misrata. Tobruk. Each has its own records, and there is more to find.</p>
+      <p><span class="tag">CLOSE</span>What happened here happened to real people. This record is kept so that it can be checked, and remembered.</p>
     </div>
     </section>
     </section>
 
     <h2>How it was made</h2>
-    <p>The walkthrough is the live site, recorded with Playwright while signed in. Nothing is staged: every record, count and quotation on screen is the map’s own data, and the AI guide’s answer is a real one, asked once on camera. The page’s clock was paused and advanced one frame at a time, so every pan and scroll is captured without dropped frames. The opening and closing are drawn frame by frame from Natural Earth coastline data, and the captions and score were composed with ffmpeg.</p>
-    <p>V2 was filmed the same way, as a visitor; only the shot of the AI guide comes from the first, signed-in recording. Its voice is synthetic, made with ElevenLabs, and its score joins ElevenLabs music with parts made in software for the film.</p>
+    <p>The map, the records and the Intelligence view were filmed on the live site with Playwright, as any visitor sees them, then arranged and captioned for the film. The page’s clock was paused and advanced one frame at a time, so the map’s movements are captured without dropped frames. The ontology table is a graphic drawn for the film from the archive’s own records and counts. The opening and closing are drawn frame by frame, with coastlines and borders from Natural Earth.</p>
+    <p>The narrator’s voice is synthetic, made with ElevenLabs. Gaddafi’s voice is his own, from the 2006 recording; it also plays over the 2004 footage of his bodyguards, and the film says so on screen.</p>
 
     <h2>Credits</h2>
     <ul class="credits">
-      <li>Music in the first film: “<a href="https://pixabay.com/music/ambient-dark-documentary-647867/">Dark Documentary</a>” by <a href="https://pixabay.com/users/sub_clair-55456531/">Sub_Clair</a>, via Pixabay, used under the <a href="https://pixabay.com/service/license-summary/">Pixabay Content License</a>.</li>
-      <li>V2: the narration (voice “Jacob L.”), part of the score and some of the sound effects were generated with <a href="https://elevenlabs.io">ElevenLabs</a> (elevenlabs.io).</li>
+      <li>Archive film: © European Communities, <a href="https://audiovisual.ec.europa.eu/en/media/video/I-052853">2006</a> and 2004 (<a href="https://audiovisual.ec.europa.eu/en/media/video/I-045563">arrival</a>, <a href="https://audiovisual.ec.europa.eu/en/media/video/I-045551">podium</a>), European Commission Audiovisual Service, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; edited, with the 2006 sound cleaned.</li>
+      <li>The narration, part of the score and some of the sound effects were generated with <a href="https://elevenlabs.io">ElevenLabs</a> (elevenlabs.io); the rest of the sound was made in software for the film.</li>
       <li>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</li>
-      <li>1983 satellite frame: declassified imagery from the U.S. Geological Survey’s <a href="https://earthexplorer.usgs.gov/">EarthExplorer</a> (public domain).</li>
       <li>Coastlines and borders in the opening and closing: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain).</li>
       <li>Typefaces: Inter and JetBrains Mono (SIL Open Font License).</li>
     </ul>
